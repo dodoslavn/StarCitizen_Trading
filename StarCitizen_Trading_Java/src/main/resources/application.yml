@@ -1,0 +1,31 @@
+sctrading:
+  api:
+    base-url: https://api.uexcorp.space/2.0
+    endpoints:
+      prices-all: /commodities_prices_all
+      prices-history: /commodities_prices_history
+      game-versions: /game_versions
+      solar-systems: /star_systems
+      terminals: /terminals
+      vehicles: /vehicles
+      terminal-distances: /terminals_distances
+    timeout-ms: 10000
+    retries: 3
+  cache:
+    refresh-interval-minutes: 1
+    stale-after-minutes: 1440
+    very-stale-after-minutes: 4320
+  data:
+    max-inventory-url: https://scpages.github.io/trading_data/data/max_inventory.json
+    max-inventory-refresh-minutes: 30
+
+server:
+  address: 127.0.0.1
+  port: 3000
+
+logging:
+  level:
+    root: INFO
+    eu.dodoslav.sctrading: INFO
+  file:
+    name: trading.log

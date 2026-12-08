@@ -1,0 +1,3 @@
+target/
+*.log
+application-local.yml
