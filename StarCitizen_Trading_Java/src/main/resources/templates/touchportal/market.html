@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{touchportal/shell :: page('Market Depth', 1800000, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <style>
+        /* Combined mode (default): show combined cells, hide individual */
+        .sup-col, .dem-col { display: none; }
+        .sup-combined, .dem-combined { display: table-cell; }
+        /* Expanded mode */
+        body.expanded .sup-col, body.expanded .dem-col { display: table-cell; }
+        body.expanded .sup-combined, body.expanded .dem-combined { display: none; }
+        #toggle-btn { margin-left:0.75rem; padding:0.3rem 0.8rem; border-radius:0.25rem; border:1px solid #444; background:#2e2e2e; color:#ccc; cursor:pointer; }
+        #toggle-btn.active { background:#006fdd; color:#fff; border-color:#006fdd; }
+    </style>
+    <script th:inline="javascript">
+        var marketData = /*[[${marketData}]]*/ {};
+        var switcherKeys = /*[[${switcherKeys}]]*/ [];
+        var allKey = /*[[${allKey}]]*/ 'All';
+        var activeSystem = allKey;
+    </script>
+    <script src="/market.js"></script>
+    <h2>Market Depth</h2>
+    <div style="text-align:center;margin-bottom:0.75rem">
+        <button th:each="s : ${switcherKeys}" th:id="'btn-' + ${s}" th:attr="data-system=${s}"
+                style="margin:0 0.25rem;padding:0.3rem 0.8rem;border-radius:0.25rem;border:1px solid #444;background:#2e2e2e;color:#ccc;cursor:pointer"
+                th:text="${s}"></button>
+        <button id="toggle-btn" onclick="toggleView()">Expand columns</button>
+    </div>
+    <p style="text-align:center; color:#888; margin-top:-0.25rem; font-size:0.85rem;">Click column to sort · Shift+click to add secondary sort</p>
+    <table id="mkt-table">
+        <thead><tr>
+            <th th:each="h,it : ${headers}" th:class="${h.cls}" th:title="${h.title}"
+                th:attr="data-col=${it.index}"
+                style="cursor:pointer;white-space:nowrap">
+                [[${h.label}]] <span class="si" th:text="${it.index == 12} ? '↓' : ''"></span>
+            </th>
+        </tr></thead>
+        <tbody id="mkt-body" th:with="rows=${allRows}">
+            <th:block th:replace="~{touchportal/market-rows}"></th:block>
+        </tbody>
+    </table>
+</th:block>
+</body>
+</html>

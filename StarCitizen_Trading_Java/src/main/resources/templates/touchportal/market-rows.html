@@ -1,0 +1,29 @@
+<tr xmlns:th="http://www.thymeleaf.org" th:if="${rows.isEmpty()}"><td colspan="13">No data available</td></tr>
+<tr xmlns:th="http://www.thymeleaf.org" th:each="r : ${rows}">
+    <td th:attr="data-val=${r.commodity}">
+        <a th:href="'/#comm-' + ${r.commodity}" th:text="${r.commodity}"></a></td>
+    <td th:attr="data-val=${r.marginVal}" th:style="'color:' + ${r.marginColor}"
+        th:text="${r.marginText}"></td>
+    <td th:attr="data-val=${r.profitPercVal}" th:style="'color:' + ${r.profitPercColor}"
+        th:text="${r.profitPercText}"></td>
+    <td class="sup-col" th:attr="data-val=${r.buyCurrentVal}" th:style="'color:' + ${r.supplyColor}"
+        th:text="${r.buyCurrentText}"></td>
+    <td class="sup-col" th:attr="data-val=${r.buyMaxVal}" th:style="'color:' + ${r.supplyColor}"
+        th:text="${r.buyMaxText}"></td>
+    <td class="sup-col" th:attr="data-val=${r.supplyPercVal}" th:style="'color:' + ${r.supplyColor}"
+        th:text="${r.supplyPercText}"></td>
+    <td class="sup-combined" th:attr="data-val=${r.buyCurrentVal}" th:style="'color:' + ${r.supplyColor}"
+        th:text="${r.supplyCombined}"></td>
+    <td class="dem-col" th:attr="data-val=${r.sellCurrentVal}" th:style="'color:' + ${r.demandColor}"
+        th:text="${r.sellCurrentText}"></td>
+    <td class="dem-col" th:attr="data-val=${r.sellMaxVal}" th:style="'color:' + ${r.demandColor}"
+        th:text="${r.sellMaxText}"></td>
+    <td class="dem-col" th:attr="data-val=${r.demandPercVal}" th:style="'color:' + ${r.demandColor}"
+        th:text="${r.demandPercText}"></td>
+    <td class="dem-combined" th:attr="data-val=${r.sellCurrentVal}" th:style="'color:' + ${r.demandColor}"
+        th:text="${r.demandCombined}"></td>
+    <td th:attr="data-val=${r.tradeableVal}" th:style="'color:' + ${r.tradeableColor}"
+        th:text="${r.tradeableText}"></td>
+    <td th:attr="data-val=${r.potentialVal}" th:style="'color:' + ${r.potentialColor}"
+        th:text="${r.potentialText}"></td>
+</tr>

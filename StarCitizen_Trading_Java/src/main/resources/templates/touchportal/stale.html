@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{touchportal/shell :: page('Oldest Data', 60000, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div id="top">
+        <div class="button-group">
+            <a th:each="s : ${systems}" th:href="${staleUrls.get(s)}"
+               th:style="${s == system}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'"
+               th:text="${s}"></a>
+            <a th:href="${allSystemsUrl}"
+               th:style="${system.isEmpty()}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'">All systems</a>
+        </div>
+        <div class="button-group">
+            <a th:href="${platinumToggleUrl}"
+               th:style="${hidePlatinum}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'"
+               th:text="${hidePlatinum} ? 'Show Platinum terminals' : 'Hide Platinum terminals'"></a>
+        </div>
+        <div class="button-group" style="display: block;" th:if="${!system.isEmpty()}">
+            <a th:each="c : ${columns}" style="background-color: #333;"
+               th:href="'#' + ${c.anchorId}" th:text="${c.planet}"></a>
+        </div>
+    </div>
+    <h2 th:text="'Oldest Terminal Data'
+        + (${system.isEmpty()} ? '' : ' - ' + ${system})
+        + ' (' + ${totalTerminals} + ' terminals, oldest first)'">Oldest Terminal Data</h2>
+    <div class="stale-columns">
+        <div th:if="${columns.isEmpty()}" class="stale-column">No data available</div>
+        <div class="stale-column" th:each="c : ${columns}" th:id="${c.anchorId}">
+            <h3>
+                <a th:href="'#' + ${c.anchorId}"
+                   title="Click to bookmark this planet - stays scrolled here across auto-refresh"
+                   th:text="${c.planet}"></a>
+                <small th:text="'(' + ${c.terminals.size()} + ')'"></small>
+            </h3>
+            <div th:each="t : ${c.terminals}"
+                 th:class="'terminal-row' + (${t.rowClass.isEmpty()} ? '' : ' ' + ${t.rowClass})"
+                 th:attr="title=${t.breadcrumb.isEmpty()} ? null : ${t.breadcrumb}">
+                <span class="name" th:text="${t.displayName}"></span>
+                <span class="date" th:text="${t.date}"></span>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

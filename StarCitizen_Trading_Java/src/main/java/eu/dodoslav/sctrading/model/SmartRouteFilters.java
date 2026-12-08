@@ -4,6 +4,7 @@ package eu.dodoslav.sctrading.model;
 public class SmartRouteFilters {
 
     public String shipSlug = "";
+    public String shipBracket = "";
     public long wallet = 0;
     public String sort = "hour";
     public String system = "";
@@ -12,6 +13,9 @@ public class SmartRouteFilters {
 
     public String getShipSlug() { return shipSlug; }
     public void setShipSlug(String v) { this.shipSlug = v; }
+
+    public String getShipBracket() { return shipBracket; }
+    public void setShipBracket(String v) { this.shipBracket = v; }
 
     public long getWallet() { return wallet; }
     public void setWallet(long v) { this.wallet = v; }

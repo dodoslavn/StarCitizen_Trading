@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{touchportal/shell :: page('Best From Here', 0, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <h1>Best From Here</h1>
+    <link rel="stylesheet" type="text/css" href="/bestfrom.css">
+
+    <div id="wrap">
+        <div id="setup">
+            <select id="ship-select">
+                <option th:if="${ships.isEmpty()}" value="">No ship data</option>
+                <option th:each="v : ${ships}" th:value="${v.slug}"
+                        th:text="${v.displayName()} + ' (' + ${v.scu} + ' SCU)'"></option>
+            </select>
+            <input id="terminal-input" type="text" list="terminals-list"
+                   placeholder="Your current terminal" autocomplete="off" />
+            <select id="sys-filter">
+                <option value="all">All systems</option>
+                <option value="system">Same star system</option>
+                <option value="planet">Same planet</option>
+            </select>
+        </div>
+        <div id="phase1"></div>
+        <div id="phase2"></div>
+    </div>
+
+    <datalist id="terminals-list"></datalist>
+
+    <script th:inline="javascript">
+        var INDEX = /*[[${index}]]*/ {};
+        var TERMINALS = /*[[${terminals}]]*/ [];
+    </script>
+    <script src="/bestfrom.js"></script>
+</th:block>
+</body>
+</html>

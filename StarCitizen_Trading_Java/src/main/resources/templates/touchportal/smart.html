@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{touchportal/shell :: page('Trade Routes by AI', 0, ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <h2>Trade Routes by AI</h2>
+    <p style="text-align: center; color: #888;">Ranked by aUEC/hour (profit discounted for data age and route risk), profit, or ROI - filtered to routes your ship can actually fly and afford, with an estimated door-to-door trip time.</p>
+    <div id="top">
+        <div class="button-group">
+            <form method="get" action="/touchportal/smart" style="display: inline-block;">
+                <input th:each="h : ${hiddenInputs}" type="hidden"
+                       th:name="${h.key}" th:value="${h.value}">
+                <input type="number" name="wallet" placeholder="Wallet (aUEC, blank = unlimited)"
+                       th:value="${filters.wallet > 0} ? ${filters.wallet} : ''" min="0"
+                       style="padding: 0.4rem; border-radius: 5px; width: 14rem;">
+                <button type="submit" style="padding: 0.4rem 0.8rem; border-radius: 5px; background-color: #006fdd; color: white; border: none;">Apply wallet</button>
+            </form>
+        </div>
+        <div class="button-group">
+            <a th:each="l : ${sortLinks}" th:href="${l.url}"
+               th:style="${l.active}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'"
+               th:text="${l.label}"></a>
+        </div>
+        <div class="button-group">
+            <a th:each="l : ${systemLinks}" th:href="${l.url}"
+               th:style="${l.active}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'"
+               th:text="${l.label}"></a>
+        </div>
+        <div class="button-group">
+            <a th:each="l : ${toggleLinks}" th:href="${l.url}"
+               th:style="${l.active}
+                   ? 'background-color: #4ab8ff; font-weight: bold;'
+                   : 'background-color: #006fdd;'"
+               th:text="${l.label}"></a>
+        </div>
+        <div class="button-group">
+            <a th:if="${changeShipUrl != null}" th:href="${changeShipUrl}"
+               style="background-color: #444;" th:text="${changeShipLabel}"></a>
+        </div>
+    </div>
+    <p style="text-align: center; color: #666; font-size: 0.85rem;" th:text="${shipInfo}"></p>
+    <table>
+        <tr>
+            <th>Commodity</th>
+            <th>Buy at</th>
+            <th>Sell at</th>
+            <th>&Delta;</th>
+            <th>Amount</th>
+            <th>Investment</th>
+            <th title="Raw profit x confidence multiplier">Discounted profit</th>
+            <th>ROI</th>
+            <th title="Approach + load at both terminals + travel between them">Est. time</th>
+            <th title="Expected profit per hour, factoring in route risk">aUEC/hour</th>
+            <th>Risk</th>
+            <th th:if="${showCapitalAtRisk}" title="Investment x (1 - survival chance)">Capital at risk</th>
+            <th>Confidence</th>
+        </tr>
+        <tr th:if="${rows.isEmpty()}">
+            <td th:attr="colspan=${showCapitalAtRisk} ? 12 : 11">No routes available for this ship/wallet/system combination</td>
+        </tr>
+        <tr th:each="row : ${rows}" th:with="r=${row.route}">
+            <td th:text="${r.commodity}"></td>
+            <td th:text="'(' + ${r.buyCode} + ') ' + ${r.buyTerminal}"></td>
+            <td th:text="'(' + ${r.sellCode} + ') ' + ${r.sellTerminal}"></td>
+            <td th:text="${@fmt.number(r.priceDelta)} + ' aUEC'"></td>
+            <td th:text="${@fmt.number(r.amount)} + ' SCU'"></td>
+            <td th:text="${@fmt.number(@fmt.round(r.investment))} + ' aUEC'"></td>
+            <td th:title="'Raw profit before confidence discount: ' + ${@fmt.number(r.rawProfit)} + ' aUEC'"
+                th:text="${@fmt.number(@fmt.round(r.discountedProfit))} + ' aUEC'"></td>
+            <td th:text="${@fmt.decimal1(r.roi)} + '%'"></td>
+            <td title="Estimated door-to-door time: approach + load at both terminals + travel between them"
+                th:text="${@fmt.duration(r.tripTimeMin)}"></td>
+            <td title="Expected profit (discounted profit x survival chance) per hour of estimated trip time"
+                th:text="${@fmt.number(@fmt.round(r.perHour))} + ' aUEC/h'"></td>
+            <td>
+                <span th:style="'color: ' + ${row.risk.color} + ';'"
+                      th:title="${row.survivalPct} + '% estimated survival chance'"
+                      th:text="${row.risk.label}"></span>
+            </td>
+            <td th:if="${showCapitalAtRisk}" title="Investment x (1 - survival chance)"
+                th:text="${@fmt.number(@fmt.round(r.capitalAtRisk))} + ' aUEC'"></td>
+            <td>
+                <span th:style="'color: ' + ${row.confidence.color} + ';'"
+                      th:text="${row.confidence.label}"></span>
+            </td>
+        </tr>
+    </table>
+</th:block>
+</body>
+</html>
