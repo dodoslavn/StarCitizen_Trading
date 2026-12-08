@@ -21,6 +21,12 @@ public class Vehicle {
         return (nameFull != null && !nameFull.isBlank()) ? nameFull : name;
     }
 
+    /** UEX sometimes returns company_name with HTML entities already encoded. */
+    public String manufacturer() {
+        String decoded = eu.dodoslav.sctrading.util.Formatters.decodeHtmlEntities(companyName);
+        return decoded.isBlank() ? "Unknown" : decoded;
+    }
+
     public boolean canLand() {
         return padType != null && (padType.equals("XS") || padType.equals("S")
             || padType.equals("M") || padType.equals("L"));

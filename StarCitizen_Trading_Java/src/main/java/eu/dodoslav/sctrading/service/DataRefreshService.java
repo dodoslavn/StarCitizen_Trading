@@ -196,8 +196,8 @@ public class DataRefreshService {
             }
 
             JsonNode dataNode = root.path("data");
-            Map<String, Map<String, Integer>> data = objectMapper.convertValue(
-                dataNode, new TypeReference<Map<String, Map<String, Integer>>>() {});
+            Map<String, Map<String, Long>> data = objectMapper.convertValue(
+                dataNode, new TypeReference<Map<String, Map<String, Long>>>() {});
             cache.importConfirmedMax(data);
 
             log.info("Loaded max inventory from {} ({} pairs)", url, data.size());

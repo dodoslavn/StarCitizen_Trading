@@ -1,5 +1,8 @@
 package eu.dodoslav.sctrading.util;
 
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -8,7 +11,7 @@ import java.util.Locale;
 public final class Formatters {
 
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter
-        .ofPattern("d. M. yyyy HH:mm", new Locale("sk", "SK"))
+        .ofPattern("d. M. yyyy HH:mm", Locale.of("sk", "SK"))
         .withZone(ZoneId.of("UTC"));
 
     private static final int STOCK_STATUS_MAX_TIER = 7;
@@ -19,18 +22,23 @@ public final class Formatters {
 
     public static String escapeHtml(Object value) {
         if (value == null) return "";
-        String s = value.toString();
-        // Decode any entities UEX baked into raw field values before re-encoding
-        s = decodeHtmlEntities(s);
-        return s.replace("&", "&amp;")
+        return value.toString()
+                .replace("&", "&amp;")
                 .replace("<", "&lt;")
                 .replace(">", "&gt;")
                 .replace("\"", "&quot;")
                 .replace("'", "&#39;");
     }
 
-    private static String decodeHtmlEntities(String s) {
-        return s.replace("&amp;", "&")
+    /**
+     * Decode the small fixed set of entities UEX occasionally bakes into a raw
+     * field value (e.g. company_name arriving as "Grey&apos;s Market"). Without
+     * this, escaping would double-encode the "&". Not a general HTML decoder.
+     */
+    public static String decodeHtmlEntities(Object value) {
+        if (value == null) return "";
+        return value.toString()
+                .replace("&amp;", "&")
                 .replace("&lt;", "<")
                 .replace("&gt;", ">")
                 .replace("&quot;", "\"")
@@ -38,14 +46,25 @@ public final class Formatters {
                 .replace("&#39;", "'");
     }
 
-    public static String readableNumber(long num) {
-        // Thousand-separated with spaces: 12 345
-        String formatted = String.format(Locale.US, "%,d", num);
-        return formatted.replace(",", " "); // non-breaking space for HTML or regular space
+    /** Thousand-separated with spaces ("12 345"), keeping up to 3 fraction digits. */
+    public static String readableNumber(double num) {
+        DecimalFormat fmt = new DecimalFormat("#,##0.###", DecimalFormatSymbols.getInstance(Locale.US));
+        fmt.setRoundingMode(RoundingMode.HALF_UP);
+        return fmt.format(num).replace(",", " ");
     }
 
-    public static String readableNumber(double num) {
-        return readableNumber(Math.round(num));
+    public static String readableNumber(long num) {
+        DecimalFormat fmt = new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.US));
+        return fmt.format(num).replace(",", " ");
+    }
+
+    /** "~18 min" under an hour, "~1h 15m" above, "~2h" on an exact hour. */
+    public static String formatDuration(double minutes) {
+        long total = Math.round(minutes);
+        if (total < 60) return "~" + total + " min";
+        long hours = total / 60;
+        long mins = total % 60;
+        return mins == 0 ? "~" + hours + "h" : "~" + hours + "h " + mins + "m";
     }
 
     public enum Staleness { FRESH, STALE, VERY_STALE }
@@ -66,6 +85,12 @@ public final class Formatters {
         };
     }
 
+    /**
+     * Confidence multiplier for how much to trust a route built from data this
+     * old. Deliberately more aggressive than getStalenessLevel: a missing
+     * timestamp gets the *lowest* confidence here (no reason to trust data we
+     * can't date), whereas getStalenessLevel treats it as fresh.
+     */
     public static double dataAgeConfidence(long unixSec) {
         if (unixSec == 0) return 0.05;
         double ageDays = (System.currentTimeMillis() - unixSec * 1000L) / 86_400_000.0;
@@ -80,6 +105,11 @@ public final class Formatters {
         return DATE_FMT.format(Instant.ofEpochSecond(unixSec)) + " UTC";
     }
 
+    /**
+     * Estimate a terminal's max SCU from current stock and status tier (0-7).
+     * Returns 0 when there is no signal; callers must treat 0 as "don't render
+     * a max", not "capacity is zero".
+     */
     public static long estimateMaxInventory(long currentStock, int status) {
         if (currentStock == 0 || status == 0) return 0;
         double fraction = Math.min(status, STOCK_STATUS_MAX_TIER) / (double) STOCK_STATUS_MAX_TIER;

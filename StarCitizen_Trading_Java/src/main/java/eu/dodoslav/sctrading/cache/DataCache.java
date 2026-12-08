@@ -21,8 +21,9 @@ public class DataCache {
     private final AtomicReference<String> gameVersion = new AtomicReference<>(null);
     private final AtomicReference<Instant> lastUpdate = new AtomicReference<>(null);
 
-    // Key: "idCommodity_idTerminal", side: "sell"|"buy"
-    private final Map<String, Map<String, Integer>> confirmedMax = new ConcurrentHashMap<>();
+    // Key: "idCommodity_idTerminal", side: "sell"|"buy". Values are long —
+    // real UEX stock figures exceed int range.
+    private final Map<String, Map<String, Long>> confirmedMax = new ConcurrentHashMap<>();
 
     // Terminal distances: key "id1_id2" -> distance in Gm
     private final AtomicReference<Map<String, Double>> terminalDistances = new AtomicReference<>(Collections.emptyMap());
@@ -72,23 +73,23 @@ public class DataCache {
         return lastUpdate.get();
     }
 
-    public void setConfirmedMax(String key, String side, int value) {
+    public void setConfirmedMax(String key, String side, long value) {
         confirmedMax.computeIfAbsent(key, k -> new ConcurrentHashMap<>()).put(side, value);
     }
 
-    public Integer getConfirmedMax(String key, String side) {
-        Map<String, Integer> entry = confirmedMax.get(key);
+    public Long getConfirmedMax(String key, String side) {
+        Map<String, Long> entry = confirmedMax.get(key);
         return entry != null ? entry.get(side) : null;
     }
 
-    public void importConfirmedMax(Map<String, Map<String, Integer>> data) {
+    public void importConfirmedMax(Map<String, Map<String, Long>> data) {
         confirmedMax.clear();
         if (data != null) {
             data.forEach((key, sides) -> confirmedMax.put(key, new ConcurrentHashMap<>(sides)));
         }
     }
 
-    public Map<String, Map<String, Integer>> exportConfirmedMax() {
+    public Map<String, Map<String, Long>> exportConfirmedMax() {
         return Collections.unmodifiableMap(confirmedMax);
     }
 

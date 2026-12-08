@@ -3,6 +3,7 @@ package eu.dodoslav.sctrading.util;
 import eu.dodoslav.sctrading.model.InitEntry;
 
 import java.util.Map;
+import java.util.Objects;
 
 public final class TravelTime {
 
@@ -57,12 +58,15 @@ public final class TravelTime {
             }
         }
 
-        if (from == null || to == null) return 20;
-        if (!from.systemName.equals(to.systemName)) return 20;
-        String fromPlanet = from.planetName != null ? from.planetName : from.orbitName;
-        String toPlanet = to.planetName != null ? to.planetName : to.orbitName;
-        if (fromPlanet == null || !fromPlanet.equals(toPlanet)) return 10;
-        return 5;
+        String fromSystem = from != null ? from.systemName : null;
+        String toSystem = to != null ? to.systemName : null;
+        if (!Objects.equals(fromSystem, toSystem)) return 20; // cross-system
+
+        String fromPlanet = from != null ? from.planetName : null;
+        String toPlanet = to != null ? to.planetName : null;
+        if (!Objects.equals(fromPlanet, toPlanet)) return 10; // cross-planet
+
+        return 5; // same orbit
     }
 
     public static double estimateTripTimeMin(InitEntry buyEntry, InitEntry sellEntry, int amount,

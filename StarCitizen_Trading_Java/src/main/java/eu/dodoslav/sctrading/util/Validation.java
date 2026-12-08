@@ -18,9 +18,12 @@ public final class Validation {
     public static int validateSCU(String input, int defaultValue, int min, int max) {
         if (input == null || input.isBlank()) return defaultValue;
         try {
-            int v = Integer.parseInt(input.trim());
+            // Parsed as a double then floored, matching the JS Number()/Math.floor
+            // pair — "50.9" is a valid 50, not a parse failure.
+            double v = Double.parseDouble(input.trim());
+            if (Double.isNaN(v) || Double.isInfinite(v)) return defaultValue;
             if (v < min || v > max) return defaultValue;
-            return v;
+            return (int) Math.floor(v);
         } catch (NumberFormatException e) {
             return defaultValue;
         }
@@ -38,18 +41,20 @@ public final class Validation {
         return sanitized.length() > 50 ? sanitized.substring(0, 50) : sanitized;
     }
 
+    /** 0 means "unlimited" — empty, invalid and negative input all collapse to it. */
     public static long validateWallet(String input) {
         if (input == null || input.isBlank()) return 0;
         try {
-            long v = Long.parseLong(input.trim());
-            if (v < 0) return 0;
-            return Math.min(v, WALLET_MAX);
+            double v = Double.parseDouble(input.trim());
+            if (Double.isNaN(v) || Double.isInfinite(v) || v < 0) return 0;
+            return (long) Math.floor(Math.min(v, WALLET_MAX));
         } catch (NumberFormatException e) {
             return 0;
         }
     }
 
     public static String validateShipBracket(String input) {
-        return VALID_SHIP_BRACKETS.contains(input) ? input : "";
+        // Null-guarded: Set.of(...).contains(null) throws rather than returning false
+        return input != null && VALID_SHIP_BRACKETS.contains(input) ? input : "";
     }
 }
