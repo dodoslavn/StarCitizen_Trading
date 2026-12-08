@@ -40,6 +40,19 @@ public class TradingService {
             .toList();
     }
 
+    /**
+     * How much of the live commodity/terminal pair space has a confirmed max
+     * stock figure rather than an estimate. Shown as a progress bar on /about.
+     */
+    public int maxInventoryCoveragePercent() {
+        long totalPairs = cache.getPrices().stream()
+            .map(CommodityPrice::inventoryKey)
+            .distinct()
+            .count();
+        if (totalPairs == 0) return 0;
+        return (int) Math.round(cache.exportConfirmedMax().size() / (double) totalPairs * 100);
+    }
+
     public List<String> getSystemNames() {
         return cache.getInitData().values().stream()
             .map(e -> e.systemName)

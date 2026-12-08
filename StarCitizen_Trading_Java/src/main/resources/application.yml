@@ -15,6 +15,7 @@ sctrading:
     refresh-interval-minutes: 1
     stale-after-minutes: 1440
     very-stale-after-minutes: 4320
+  version: @project.version@
   data:
     max-inventory-url: https://scpages.github.io/trading_data/data/max_inventory.json
     max-inventory-refresh-minutes: 30

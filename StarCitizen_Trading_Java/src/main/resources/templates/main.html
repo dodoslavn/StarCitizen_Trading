@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('SCTrading - Star Citizen', '1800', ~{::content})}">
+<body>
+<th:block th:fragment="content">
+    <div id="content">
+        <div id="panel_l">
+            <table class="best">
+                <tr><th>Commodity</th><th>Profit aUEC/SCU</th></tr>
+                <tr th:each="row : ${byUec}">
+                    <td><a th:href="'#' + ${row.anchorId}" th:text="${row.commodity}"></a></td>
+                    <td th:text="${row.uecRealText} + ' (up to ' + ${row.uecText} + ')'"></td>
+                </tr>
+            </table>
+            <div style="text-align: center; margin-top: 1rem;">
+                <a class="about-link" href="/about">About this website</a>
+                <br>
+                <a class="about-link" href="/touchportal">TouchPortal interface</a>
+            </div>
+        </div>
+
+        <div id="panel_r">
+            <table class="best">
+                <tr><th>Commodity</th><th>Profit %</th></tr>
+                <tr th:each="row : ${byPerc}">
+                    <td><a th:href="'#' + ${row.anchorId}" th:text="${row.commodity}"></a></td>
+                    <td th:text="${row.percRealText} + ' (up to ' + ${row.percText} + ')'"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="main">
+            <table class="commodity" th:each="c : ${commodities}" th:id="${c.anchorId}">
+                <tr>
+                    <th colspan="8" class="text-center"
+                        th:text="${c.name} + ' ' + ${c.profitText}"></th>
+                </tr>
+
+                <th:block th:if="${c.bestRoutes != null}">
+                    <tr th:with="r=${c.bestRoutes.latest}">
+                        <td colspan="2" title="Most profitable trip based on latest reported data"
+                            th:text="${r.buyLabel} + ' → ' + ${r.sellLabel}"></td>
+                        <td colspan="2" class="text-right" title="Profit from the trip"
+                            th:text="${r.profitText}"></td>
+                        <td colspan="2" class="text-right" title="Amount of SCU to trade"
+                            th:text="${r.amountText}"></td>
+                        <td colspan="2" class="text-right padding-right-1" title="Required aUEC investment"
+                            th:text="${r.investmentText}"></td>
+                    </tr>
+                    <tr th:with="r=${c.bestRoutes.average}">
+                        <td colspan="2" title="Most profitable trip based on average data"
+                            th:text="${r.buyLabel} + ' → ' + ${r.sellLabel}"></td>
+                        <td colspan="2" class="text-right" title="Profit from the trip"
+                            th:text="${r.profitText}"></td>
+                        <td colspan="2" class="text-right" title="Amount of SCU to trade"
+                            th:text="${r.amountText}"></td>
+                        <td colspan="2" class="text-right padding-right-1" title="Required aUEC investment"
+                            th:text="${r.investmentText}"></td>
+                    </tr>
+                </th:block>
+
+                <th:block th:if="${c.depth != null}">
+                    <tr>
+                        <th colspan="2" th:title="${c.depth.demandTitle}">Total Demand</th>
+                        <th colspan="2" th:title="${c.depth.supplyTitle}">Total Supply</th>
+                        <th colspan="2" th:title="${c.depth.tradeableTitle}">Tradeable</th>
+                        <th colspan="2" th:title="${c.depth.potentialTitle}">Market Potential</th>
+                    </tr>
+                    <tr class="market-depth-row">
+                        <th:block th:each="cell : ${ {c.depth.demand, c.depth.supply, c.depth.tradeable, c.depth.potential} }">
+                            <td th:style="${cell.valueColor.isEmpty()} ? null : 'color:' + ${cell.valueColor}"
+                                th:text="${cell.valueText}"></td>
+                            <td th:if="${cell.pct == null}"></td>
+                            <td th:unless="${cell.pct == null}"
+                                th:style="'color:' + ${cell.pctColor}"
+                                th:text="${cell.pct} + '%'"></td>
+                        </th:block>
+                    </tr>
+                </th:block>
+
+                <tr>
+                    <td colspan="4">(you) Sell</td>
+                    <td colspan="4">(you) Buy</td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <table>
+                            <tr><th>Location</th><th>Price (avg)</th><th>Demand (avg)</th></tr>
+                            <tr th:if="${c.sellRows.isEmpty()}"><td>-</td><td>-</td><td>-</td></tr>
+                            <tr th:each="row : ${c.sellRows}" th:class="${row.rowClass}">
+                                <td th:attr="data-tip=${row.tooltip},data-tname=${row.terminalName},data-loc=${row.locationDetail}"
+                                    th:text="${row.terminalName}"></td>
+                                <td th:text="${row.priceText}"></td>
+                                <td th:title="${row.maxTitle}" th:text="${row.stockText}"></td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td colspan="4">
+                        <table>
+                            <tr><th>Location</th><th>Price (avg)</th><th>In stock (avg)</th></tr>
+                            <tr th:if="${c.buyRows.isEmpty()}"><td>-</td><td>-</td><td>-</td></tr>
+                            <tr th:each="row : ${c.buyRows}" th:class="${row.rowClass}">
+                                <td th:attr="data-tip=${row.tooltip},data-tname=${row.terminalName},data-loc=${row.locationDetail}"
+                                    th:text="${row.terminalName}"></td>
+                                <td th:text="${row.priceText}"></td>
+                                <td th:title="${row.maxTitle}" th:text="${row.stockText}"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>
