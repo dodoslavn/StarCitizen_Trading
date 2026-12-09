@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                            https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+
+    <description>Formatting helpers shared by the SC Trading views.</description>
+    <tlib-version>1.0</tlib-version>
+    <short-name>sc</short-name>
+    <uri>https://dodoslav.eu/sctrading/tags</uri>
+
+    <function>
+        <name>num</name>
+        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-signature>java.lang.String num(double)</function-signature>
+    </function>
+    <function>
+        <name>round</name>
+        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-signature>java.lang.String round(double)</function-signature>
+    </function>
+    <function>
+        <name>decimals</name>
+        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-signature>java.lang.String decimals(double, int)</function-signature>
+    </function>
+    <function>
+        <name>duration</name>
+        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-signature>java.lang.String duration(double)</function-signature>
+    </function>
+    <function>
+        <name>percent</name>
+        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-signature>java.lang.String percent(int)</function-signature>
+    </function>
+</taglib>

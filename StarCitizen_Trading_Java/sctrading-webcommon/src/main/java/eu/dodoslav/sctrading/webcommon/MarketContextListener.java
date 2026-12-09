@@ -4,6 +4,7 @@ import eu.dodoslav.sctrading.core.market.MarketContext;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
+import jakarta.servlet.jsp.JspFactory;
 
 /**
  * Ties the market data lifecycle to the web application's.
@@ -21,6 +22,12 @@ public class MarketContextListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent event) {
+        // Must happen before any JSP is compiled, which is why it lives here
+        // rather than in a servlet's init.
+        JspFactory.getDefaultFactory()
+                .getJspApplicationContext(event.getServletContext())
+                .addELResolver(new ValueELResolver());
+
         context = new MarketContext();
         event.getServletContext().setAttribute(ATTRIBUTE, context);
         context.start();

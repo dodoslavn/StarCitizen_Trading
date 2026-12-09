@@ -1,0 +1,276 @@
+/* SC Trading — TouchPortal tools.
+   Sized for a tablet or an embedded panel: large tap targets, high contrast,
+   and no hover-only affordances. */
+
+:root {
+    --bg: #000;
+    --surface: #161616;
+    --surface-2: #222;
+    --line: #2e2e2e;
+    --text: #f0f0f0;
+    --muted: #8a8a8a;
+    --accent: #4ab8ff;
+    --accent-dark: #006fdd;
+    --good: #7dff8a;
+    --warn: #ffb366;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: .75rem;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+h1, h2 { margin: 0 0 .5rem; }
+
+.muted { color: var(--muted); }
+.good { color: var(--good); }
+.warn { color: var(--warn); }
+.lead { margin: 0 0 .75rem; font-size: .85rem; }
+
+.notice {
+    background: var(--surface);
+    border-left: 3px solid var(--accent-dark);
+    padding: .6rem .8rem;
+    border-radius: 4px;
+    color: var(--muted);
+}
+
+/* ---------- hub ---------- */
+
+.hub-title { text-align: center; color: var(--accent); margin: 1.5rem 0; }
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+.tile {
+    display: block;
+    background: var(--accent-dark);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.tile:active { filter: brightness(1.2); }
+.tile-name { display: block; font-size: 1.35rem; font-weight: 600; }
+.tile-hint { display: block; margin-top: .4rem; font-size: .85rem; opacity: .85; }
+
+/* ---------- chrome ---------- */
+
+.crumbs { margin-bottom: .75rem; font-size: .9rem; }
+.crumbs a { padding: .4rem .6rem; background: var(--surface); border-radius: 6px; }
+.crumbs span { color: var(--muted); margin-left: .4rem; }
+
+/* ---------- filters ---------- */
+
+.filters {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: .5rem .7rem;
+    margin-bottom: .75rem;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    padding: .2rem 0;
+}
+
+.filter-label {
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    min-width: 4.5rem;
+}
+
+/* Chips are the only control type here, so anything tappable looks the
+   same whether it is a link, a toggle or a submit. */
+.chip {
+    display: inline-block;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .85rem;
+    border: none;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.chip:active { filter: brightness(1.25); }
+.chip.on { background: var(--accent-dark); color: #fff; font-weight: 600; }
+.chip.small { padding: .3rem .55rem; font-size: .78rem; }
+
+.picker { display: inline-block; }
+.picker summary { list-style: none; }
+.picker summary::-webkit-details-marker { display: none; }
+
+.picker-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .5rem;
+    max-height: 14rem;
+    overflow-y: auto;
+    padding: .4rem;
+    background: var(--bg);
+    border-radius: 6px;
+}
+
+.select, .wallet {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: .45rem .6rem;
+    font-size: .85rem;
+}
+
+.wallet { width: 9rem; }
+.stop { min-width: 12rem; }
+
+/* ---------- routes ---------- */
+
+.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+
+.route {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: .7rem .8rem;
+}
+
+.route-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    margin-bottom: .4rem;
+}
+
+.commodity { font-size: 1.05rem; font-weight: 600; }
+.per-hour { color: var(--good); font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
+.per-hour small { font-weight: normal; color: var(--muted); }
+
+.legs { display: grid; gap: .2rem; margin-bottom: .4rem; }
+
+.leg { display: flex; align-items: baseline; gap: .5rem; font-size: .9rem; }
+
+.leg-label {
+    color: var(--muted);
+    font-size: .7rem;
+    text-transform: uppercase;
+    min-width: 2.2rem;
+}
+
+.leg-where { flex: 1; }
+.leg-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.route-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .9rem;
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+.route-facts b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+
+.badge {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .15rem .45rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+/* ---------- tables ---------- */
+
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th { text-align: left; color: var(--muted); font-size: .72rem; text-transform: uppercase; }
+th, td { padding: .35rem .4rem; border-bottom: 1px solid var(--line); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.depth, .trades { background: var(--surface); border-radius: 8px; }
+.trades { margin-top: .4rem; }
+
+.leg-block { margin-bottom: 1rem; }
+.leg-block h2 { font-size: .95rem; color: var(--accent); }
+.arrow { color: var(--muted); }
+.total { font-size: 1rem; margin: 0 0 .75rem; }
+
+/* ---------- reporting ---------- */
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: .75rem;
+}
+
+.column { background: var(--surface); border-radius: 8px; padding: .6rem; }
+
+.column h2 {
+    font-size: .9rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .3rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.terminals { list-style: none; margin: 0; padding: 0; }
+
+.terminal {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .3rem .2rem;
+    border-bottom: 1px solid #1d1d1d;
+    font-size: .85rem;
+}
+
+.terminal:last-child { border-bottom: none; }
+.t-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-date { color: var(--muted); white-space: nowrap; }
+
+/* Urgency runs opposite to the trading views: today's data is the stuff you
+   can skip, month-old data is what needs a visit. */
+.terminal.fresh, .terminal.fresh .t-date { color: #555; }
+.terminal.normal { color: var(--text); }
+.terminal.aging, .terminal.aging .t-date { color: var(--warn); }
+.terminal.urgent, .terminal.urgent .t-date { color: #ff8080; }
+
+/* ---------- loading ---------- */
+
+body.centred { display: flex; align-items: center; justify-content: center; min-height: 90vh; }
+.panel { background: var(--surface); border-radius: 10px; padding: 2rem 2.5rem; text-align: center; }
+.panel h1 { font-size: 1.1rem; color: var(--accent); }
+
+.spinner {
+    width: 2.2rem; height: 2.2rem;
+    margin: 0 auto 1rem;
+    border: .28rem solid var(--line);
+    border-top-color: var(--accent-dark);
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
