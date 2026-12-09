@@ -127,14 +127,14 @@ public class SmartPageService {
     }
 
     /** Tiers line up with Formatters.dataAgeConfidence's own 1d / 7d / 30d steps. */
-    public static Badge confidenceBadge(double confidence) {
+    private static Badge confidenceBadge(double confidence) {
         if (confidence >= 1.0) return new Badge("Fresh", "#8fd68f");
         if (confidence >= 0.7) return new Badge("Recent", "#c2e08a");
         if (confidence >= 0.3) return new Badge("Aging", "#ffb366");
         return new Badge("Stale", "#ff8080");
     }
 
-    public static Badge riskBadge(double survival) {
+    private static Badge riskBadge(double survival) {
         if (survival >= 0.95) return new Badge("Safe", "#8fd68f");
         if (survival >= 0.80) return new Badge("Moderate", "#ffb366");
         return new Badge("Risky", "#ff8080");

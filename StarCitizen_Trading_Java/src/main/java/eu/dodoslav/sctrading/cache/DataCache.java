@@ -101,8 +101,4 @@ public class DataCache {
         return terminalDistances.get();
     }
 
-    public Double getTerminalDistance(int fromId, int toId) {
-        Double d = terminalDistances.get().get(fromId + "_" + toId);
-        return d != null ? d : terminalDistances.get().get(toId + "_" + fromId);
-    }
 }

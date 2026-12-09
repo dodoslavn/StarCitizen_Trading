@@ -80,16 +80,6 @@ class DataCacheTest {
     }
 
     @Test
-    void terminalDistanceLookupIsOrderIndependent() {
-        DataCache cache = new DataCache();
-        cache.setTerminalDistances(Map.of("12_466", 99.0));
-
-        assertEquals(99.0, cache.getTerminalDistance(12, 466));
-        assertEquals(99.0, cache.getTerminalDistance(466, 12));
-        assertNull(cache.getTerminalDistance(1, 2));
-    }
-
-    @Test
     void getInitEntryReturnsNullForUnknownTerminal() {
         DataCache cache = new DataCache();
         cache.setInitData(Map.of("A", entry().system("Stanton").build()));

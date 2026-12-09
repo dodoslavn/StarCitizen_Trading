@@ -51,17 +51,7 @@ public class UexApiService {
         return fetch(config.getApi().buildUrl("vehicles"));
     }
 
-    public JsonNode fetchStockHistory(int idCommodity, int idTerminal) throws IOException {
-        String url = config.getApi().buildUrl("prices-history")
-            + "?id_commodity=" + idCommodity + "&id_terminal=" + idTerminal;
-        return fetch(url);
-    }
 
-    public JsonNode fetchTerminalDistance(int originId, int destId) throws IOException {
-        String url = config.getApi().buildUrl("terminal-distances")
-            + "?id_terminal_origin=" + originId + "&id_terminal_destination=" + destId;
-        return fetch(url);
-    }
 
     private JsonNode fetch(String url) throws IOException {
         int maxRetries = config.getApi().getRetries();

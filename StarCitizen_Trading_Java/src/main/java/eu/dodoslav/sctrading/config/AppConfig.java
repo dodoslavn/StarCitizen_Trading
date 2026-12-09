@@ -26,12 +26,10 @@ public class AppConfig {
         private String baseUrl = "https://api.uexcorp.space/2.0";
         private Map<String, String> endpoints = Map.of(
             "prices-all", "/commodities_prices_all",
-            "prices-history", "/commodities_prices_history",
             "game-versions", "/game_versions",
             "solar-systems", "/star_systems",
             "terminals", "/terminals",
-            "vehicles", "/vehicles",
-            "terminal-distances", "/terminals_distances"
+            "vehicles", "/vehicles"
         );
         private int timeoutMs = 10000;
         private int retries = 3;

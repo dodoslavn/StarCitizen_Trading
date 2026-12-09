@@ -93,66 +93,12 @@ class FormattersTest {
     }
 
     @Test
-    void stockUsageClassIsEmptyWhenStaleOrMaxUnknown() {
-        assertEquals("", Formatters.stockUsageClass(10, 100, "buy", Staleness.STALE));
-        assertEquals("", Formatters.stockUsageClass(10, 100, "buy", Staleness.VERY_STALE));
-        assertEquals("", Formatters.stockUsageClass(10, 0, "buy", Staleness.FRESH));
-    }
-
-    @Test
-    void stockUsageClassBuySide() {
-        assertEquals("stock-orange", Formatters.stockUsageClass(10, 100, "buy", Staleness.FRESH));
-        assertEquals("stock-orange", Formatters.stockUsageClass(30, 100, "buy", Staleness.FRESH));
-        assertEquals("", Formatters.stockUsageClass(50, 100, "buy", Staleness.FRESH));
-        assertEquals("stock-green", Formatters.stockUsageClass(70, 100, "buy", Staleness.FRESH));
-        assertEquals("stock-green", Formatters.stockUsageClass(100, 100, "buy", Staleness.FRESH));
-    }
-
-    @Test
-    void stockUsageClassSellSide() {
-        assertEquals("stock-green", Formatters.stockUsageClass(10, 100, "sell", Staleness.FRESH));
-        assertEquals("stock-green", Formatters.stockUsageClass(30, 100, "sell", Staleness.FRESH));
-        assertEquals("", Formatters.stockUsageClass(50, 100, "sell", Staleness.FRESH));
-        assertEquals("stock-red", Formatters.stockUsageClass(70, 100, "sell", Staleness.FRESH));
-        assertEquals("stock-red", Formatters.stockUsageClass(100, 100, "sell", Staleness.FRESH));
-    }
-
-    @Test
-    void escapeHtmlEscapesTheFiveDangerousCharacters() {
-        assertEquals("a &amp; b", Formatters.escapeHtml("a & b"));
-        assertEquals("&lt;script&gt;", Formatters.escapeHtml("<script>"));
-        assertEquals("&quot;quoted&quot;", Formatters.escapeHtml("\"quoted\""));
-        assertEquals("it&#39;s", Formatters.escapeHtml("it's"));
-    }
-
-    @Test
-    void escapeHtmlNeutralisesHostileTerminalName() {
-        String escaped = Formatters.escapeHtml("Foo\"><img src=x onerror=alert(1)>");
-        assertFalse(escaped.contains("<"));
-        assertFalse(escaped.contains("\""));
-        assertTrue(escaped.contains("&lt;img"));
-    }
-
-    @Test
-    void escapeHtmlLeavesPlainStringsAndCoercesNullish() {
-        assertEquals("Aluminum", Formatters.escapeHtml("Aluminum"));
-        assertEquals("", Formatters.escapeHtml(null));
-        assertEquals("42", Formatters.escapeHtml(42));
-    }
-
-    @Test
     void decodeHtmlEntitiesHandlesUexBakedEntities() {
         assertEquals("Grey's Market", Formatters.decodeHtmlEntities("Grey&apos;s Market"));
         assertEquals("a & b", Formatters.decodeHtmlEntities("a &amp; b"));
         assertEquals("<script>", Formatters.decodeHtmlEntities("&lt;script&gt;"));
         assertEquals("Aegis Dynamics", Formatters.decodeHtmlEntities("Aegis Dynamics"));
         assertEquals("", Formatters.decodeHtmlEntities(null));
-    }
-
-    @Test
-    void decodeThenEscapeRoundTripsToOriginalText() {
-        String decoded = Formatters.decodeHtmlEntities("Grey&apos;s Market");
-        assertEquals("Grey&#39;s Market", Formatters.escapeHtml(decoded));
     }
 
     @Test

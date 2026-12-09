@@ -3,12 +3,10 @@ sctrading:
     base-url: https://api.uexcorp.space/2.0
     endpoints:
       prices-all: /commodities_prices_all
-      prices-history: /commodities_prices_history
       game-versions: /game_versions
       solar-systems: /star_systems
       terminals: /terminals
       vehicles: /vehicles
-      terminal-distances: /terminals_distances
     timeout-ms: 10000
     retries: 3
   cache:

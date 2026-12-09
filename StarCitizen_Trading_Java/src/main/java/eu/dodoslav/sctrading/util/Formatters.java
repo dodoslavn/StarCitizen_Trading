@@ -15,20 +15,8 @@ public final class Formatters {
         .withZone(ZoneId.of("UTC"));
 
     private static final int STOCK_STATUS_MAX_TIER = 7;
-    private static final double STOCK_USAGE_LOW = 0.30;
-    private static final double STOCK_USAGE_HIGH = 0.70;
 
     private Formatters() {}
-
-    public static String escapeHtml(Object value) {
-        if (value == null) return "";
-        return value.toString()
-                .replace("&", "&amp;")
-                .replace("<", "&lt;")
-                .replace(">", "&gt;")
-                .replace("\"", "&quot;")
-                .replace("'", "&#39;");
-    }
 
     /**
      * Decode the small fixed set of entities UEX occasionally bakes into a raw
@@ -114,20 +102,6 @@ public final class Formatters {
         if (currentStock == 0 || status == 0) return 0;
         double fraction = Math.min(status, STOCK_STATUS_MAX_TIER) / (double) STOCK_STATUS_MAX_TIER;
         return Math.round(currentStock / fraction);
-    }
-
-    public static String stockUsageClass(long stock, long max, String side, Staleness staleness) {
-        if (staleness != Staleness.FRESH) return "";
-        if (max <= 0) return "";
-        double fraction = (double) stock / max;
-        if ("buy".equals(side)) {
-            if (fraction <= STOCK_USAGE_LOW) return "stock-orange";
-            if (fraction >= STOCK_USAGE_HIGH) return "stock-green";
-        } else if ("sell".equals(side)) {
-            if (fraction <= STOCK_USAGE_LOW) return "stock-green";
-            if (fraction >= STOCK_USAGE_HIGH) return "stock-red";
-        }
-        return "";
     }
 
     public static String formatContainerSizes(String containerSizes) {

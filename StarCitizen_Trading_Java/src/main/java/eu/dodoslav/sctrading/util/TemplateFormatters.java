@@ -22,18 +22,8 @@ public class TemplateFormatters {
         return Formatters.formatDuration(minutes);
     }
 
-    public String dateTime(long unixSec) {
-        return Formatters.formatDateTime(unixSec);
-    }
 
-    public String containerSizes(String csv) {
-        return Formatters.formatContainerSizes(csv);
-    }
 
-    /** Percentage with two decimals, e.g. "54.32". */
-    public String percent(double v) {
-        return String.format(java.util.Locale.US, "%.2f", v);
-    }
 
     /** One decimal, used for ROI. */
     public String decimal1(double v) {
