@@ -4,63 +4,134 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.6</version>
-        <relativePath/>
-    </parent>
+    <groupId>eu.dodoslav.sctrading</groupId>
+    <artifactId>sctrading-parent</artifactId>
+    <version>2.0.0</version>
+    <packaging>pom</packaging>
+    <name>SC Trading</name>
 
-    <groupId>eu.dodoslav</groupId>
-    <artifactId>sctrading</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-    <!-- Deployed to a standalone Tomcat 10.1 (Servlet 6.0 / Jakarta EE 10). -->
-    <packaging>war</packaging>
-    <name>StarCitizen Trading</name>
+    <description>
+        Plain Jakarta Servlet/JSP applications for Tomcat 10.1. No application
+        framework: Tomcat provides the container, the JDK provides HTTP and
+        scheduling. The only shipped third-party libraries are a JSON parser
+        and the JSTL tag library.
+    </description>
+
+    <modules>
+        <module>sctrading-core</module>
+        <module>sctrading-webcommon</module>
+        <module>sctrading-web</module>
+        <module>sctrading-touchportal</module>
+    </modules>
 
     <properties>
-        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
+        <jakarta.jsp.version>3.1.1</jakarta.jsp.version>
+        <jstl.version>3.0.1</jstl.version>
+        <gson.version>2.11.0</gson.version>
+        <junit.version>5.10.2</junit.version>
     </properties>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-thymeleaf</artifactId>
-        </dependency>
-        <!-- The target Tomcat supplies the servlet container, so the embedded
-             one must not be packaged into the WAR. Still on the test and
-             IDE-run classpath thanks to "provided". -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-tomcat</artifactId>
-            <scope>provided</scope>
-        </dependency>
+    <dependencyManagement>
+        <dependencies>
+            <!-- Supplied by Tomcat at runtime. -->
+            <dependency>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>${jakarta.servlet.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet.jsp</groupId>
+                <artifactId>jakarta.servlet.jsp-api</artifactId>
+                <version>${jakarta.jsp.version}</version>
+                <scope>provided</scope>
+            </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+            <!-- JSTL is not bundled with Tomcat, so it ships in the WAR. -->
+            <dependency>
+                <groupId>jakarta.servlet.jsp.jstl</groupId>
+                <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+                <version>${jstl.version}</version>
+                <exclusions>
+                    <!-- Tomcat ships el-api; a second copy risks a
+                         classloader conflict. -->
+                    <exclusion>
+                        <groupId>jakarta.el</groupId>
+                        <artifactId>jakarta.el-api</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.web</groupId>
+                <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+                <version>${jstl.version}</version>
+                <scope>runtime</scope>
+                <exclusions>
+                    <exclusion>
+                        <groupId>jakarta.el</groupId>
+                        <artifactId>jakarta.el-api</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- Chosen over Jackson purely on footprint: Gson is a single jar
+                 with no transitive dependencies. -->
+            <dependency>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${gson.version}</version>
+                <exclusions>
+                    <!-- Compile-time annotations only; nothing reads them at runtime. -->
+                    <exclusion>
+                        <groupId>com.google.errorprone</groupId>
+                        <artifactId>error_prone_annotations</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <dependency>
+                <groupId>eu.dodoslav.sctrading</groupId>
+                <artifactId>sctrading-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>eu.dodoslav.sctrading</groupId>
+                <artifactId>sctrading-webcommon</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <build>
-        <!-- Drops the version from the artifact name so the deployed context
-             path stays /sctrading across releases. -->
-        <finalName>sctrading</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <!-- Layered-archive tooling the plugin injects by default;
-                         nothing uses it in a Tomcat-deployed WAR. -->
-                    <includeTools>false</includeTools>
-                </configuration>
-            </plugin>
-        </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 </project>

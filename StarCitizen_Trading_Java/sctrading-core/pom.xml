@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>eu.dodoslav.sctrading</groupId>
+        <artifactId>sctrading-parent</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>sctrading-core</artifactId>
+    <packaging>jar</packaging>
+    <name>SC Trading :: Core</name>
+    <description>
+        Domain model, UEX client, in-memory market data and the trading
+        analysis. Deliberately free of any servlet or web dependency so it can
+        be unit tested on its own and reused by both web applications.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+    </dependencies>
+</project>
