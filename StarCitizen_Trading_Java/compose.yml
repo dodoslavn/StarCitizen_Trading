@@ -1,0 +1,16 @@
+# Java app, deliberately kept separate from the repo-root compose.yml so that
+# merging this branch does not switch production off the Node app. Cutover is
+# a deliberate step: point Jenkins at this file.
+services:
+  app:
+    image: "starcitizen_trading_java"
+    container_name: 'starcitizen_trading_java'
+    restart: always
+    # Same as the Node app: binds the host's 127.0.0.1:3000 directly, with
+    # Apache/Cloudflare in front.
+    network_mode: host
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: "${VERSION:-}"
