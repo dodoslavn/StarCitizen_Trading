@@ -19,6 +19,7 @@
     </description>
 
     <dependencies>
+        <!-- Provided by Tomcat's shared lib; see the parent POM. -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
