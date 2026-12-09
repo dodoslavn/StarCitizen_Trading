@@ -17,6 +17,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -139,8 +140,10 @@ public class TouchportalController {
     private static final String ALL_KEY = "All";
 
     @GetMapping("/touchportal/market")
-    public String market(Model model) {
+    public String market(HttpServletRequest request, Model model) {
         if (!cache.hasData()) return "loading";
+
+        String ctx = request.getContextPath();
 
         List<String> systems = trading.getSystemNames();
         List<String> switcherKeys = new java.util.ArrayList<>();
@@ -151,9 +154,9 @@ public class TouchportalController {
         // system's rows are pre-rendered here through the same fragment the
         // initial page uses — no duplicate row markup.
         Map<String, String> marketData = new LinkedHashMap<>();
-        marketData.put(ALL_KEY, renderRows(marketPage.rows(trading.generateMarketDepth(null))));
+        marketData.put(ALL_KEY, renderRows(marketPage.rows(trading.generateMarketDepth(null)), ctx));
         for (String s : systems) {
-            marketData.put(s, renderRows(marketPage.rows(trading.generateMarketDepth(s))));
+            marketData.put(s, renderRows(marketPage.rows(trading.generateMarketDepth(s)), ctx));
         }
 
         model.addAttribute("headers", MARKET_HEADERS);
@@ -161,12 +164,14 @@ public class TouchportalController {
         model.addAttribute("marketData", marketData);
         model.addAttribute("switcherKeys", switcherKeys);
         model.addAttribute("allKey", ALL_KEY);
+        model.addAttribute("ctx", ctx);
         return "touchportal/market";
     }
 
-    private String renderRows(List<MarketPageService.Row> rows) {
+    private String renderRows(List<MarketPageService.Row> rows, String contextPath) {
         Context ctx = new Context();
         ctx.setVariable("rows", rows);
+        ctx.setVariable("ctx", contextPath);
         return templateEngine.process("touchportal/market-rows", ctx).trim();
     }
 

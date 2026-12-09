@@ -5,18 +5,18 @@
 <th:block th:fragment="content">
     <div id="top">
         <div class="button-group">
-            <a th:each="s : ${systems}" th:href="${staleUrls.get(s)}"
+            <a th:each="s : ${systems}" th:href="@{${staleUrls.get(s)}}"
                th:style="${s == system}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
                th:text="${s}"></a>
-            <a th:href="${allSystemsUrl}"
+            <a th:href="@{${allSystemsUrl}}"
                th:style="${system.isEmpty()}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'">All systems</a>
         </div>
         <div class="button-group">
-            <a th:href="${platinumToggleUrl}"
+            <a th:href="@{${platinumToggleUrl}}"
                th:style="${hidePlatinum}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"

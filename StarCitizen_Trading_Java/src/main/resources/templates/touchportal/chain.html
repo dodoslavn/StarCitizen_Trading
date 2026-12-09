@@ -4,7 +4,7 @@
 <body>
 <th:block th:fragment="content">
     <h1>Chain Route Planner</h1>
-    <link rel="stylesheet" type="text/css" href="/chain.css">
+    <link rel="stylesheet" type="text/css" th:href="@{/chain.css}">
 
     <div id="chain-wrap">
         <div id="chain-setup">
@@ -32,7 +32,7 @@
         var INDEX = /*[[${index}]]*/ {};
         var TERMINALS = /*[[${terminals}]]*/ [];
     </script>
-    <script src="/chain.js"></script>
+    <script th:src="@{/chain.js}"></script>
 </th:block>
 </body>
 </html>

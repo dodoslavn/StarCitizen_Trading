@@ -7,7 +7,7 @@
     <p style="text-align: center; color: #888;">Pick a ship to see the routes it can actually fly, load, and afford.</p>
     <div class="ship-picker">
         <div class="button-group">
-            <a class="bracket-button" th:each="b : ${picker.brackets}" th:href="${b.url}"
+            <a class="bracket-button" th:each="b : ${picker.brackets}" th:href="@{${b.url}}"
                th:style="${b.active}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
@@ -16,7 +16,7 @@
         <div class="manufacturer-group" th:each="g : ${picker.groups}">
             <h4 th:text="${g.label}"></h4>
             <div class="ship-links">
-                <a th:each="s : ${g.ships}" th:href="${s.url}"
+                <a th:each="s : ${g.ships}" th:href="@{${s.url}}"
                    th:style="${s.selected}
                        ? 'background-color: #4ab8ff; font-weight: bold;'
                        : 'background-color: #333;'"

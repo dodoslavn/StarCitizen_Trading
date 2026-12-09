@@ -1,7 +1,10 @@
 <tr xmlns:th="http://www.thymeleaf.org" th:if="${rows.isEmpty()}"><td colspan="13">No data available</td></tr>
 <tr xmlns:th="http://www.thymeleaf.org" th:each="r : ${rows}">
     <td th:attr="data-val=${r.commodity}">
-        <a th:href="'/#comm-' + ${r.commodity}" th:text="${r.commodity}"></a></td>
+        <!--/* ctx rather than @{...}: this template is also rendered standalone
+               into the per-system JSON blob, where there is no web context for
+               a link expression to resolve against. */-->
+        <a th:href="${ctx} + '/#comm-' + ${r.commodity}" th:text="${r.commodity}"></a></td>
     <td th:attr="data-val=${r.marginVal}" th:style="'color:' + ${r.marginColor}"
         th:text="${r.marginText}"></td>
     <td th:attr="data-val=${r.profitPercVal}" th:style="'color:' + ${r.profitPercColor}"

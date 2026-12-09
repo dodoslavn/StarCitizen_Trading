@@ -6,25 +6,25 @@
     <div id="top">
         <div class="button-group">
             <a th:each="s : ${systems}"
-               th:href="'/touchportal/' + ${scu} + '/' + ${s}"
+               th:href="@{'/touchportal/' + ${scu} + '/' + ${s}}"
                th:style="${s == system}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
                th:text="${s}"></a>
-            <a th:href="'/touchportal/' + ${scu} + '/'"
+            <a th:href="@{'/touchportal/' + ${scu} + '/'}"
                th:style="${system.isEmpty()}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'">All systems</a>
         </div>
         <div class="button-group">
             <a th:if="${scu > 10}" style="background-color: #006fdd;"
-               th:href="'/touchportal/' + ${scu - 10} + '/' + ${system}">-10 SCU</a>
+               th:href="@{'/touchportal/' + ${scu - 10} + '/' + ${system}}">-10 SCU</a>
             <a style="background-color: #006fdd;"
-               th:href="'/touchportal/' + ${scu + 10} + '/' + ${system}">+10 SCU</a>
+               th:href="@{'/touchportal/' + ${scu + 10} + '/' + ${system}}">+10 SCU</a>
             <a th:if="${scu > 100}" style="background-color: #006fdd;"
-               th:href="'/touchportal/' + ${scu - 100} + '/' + ${system}">-100 SCU</a>
+               th:href="@{'/touchportal/' + ${scu - 100} + '/' + ${system}}">-100 SCU</a>
             <a style="background-color: #006fdd;"
-               th:href="'/touchportal/' + ${scu + 100} + '/' + ${system}">+100 SCU</a>
+               th:href="@{'/touchportal/' + ${scu + 100} + '/' + ${system}}">+100 SCU</a>
         </div>
     </div>
     <h2 th:text="'Best Trading Routes - ' + ${scu} + ' SCU'

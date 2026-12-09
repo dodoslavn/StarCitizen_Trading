@@ -14,7 +14,8 @@
     <groupId>eu.dodoslav</groupId>
     <artifactId>sctrading</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <packaging>jar</packaging>
+    <!-- Deployed to a standalone Tomcat 10.1 (Servlet 6.0 / Jakarta EE 10). -->
+    <packaging>war</packaging>
     <name>StarCitizen Trading</name>
 
     <properties>
@@ -35,6 +36,15 @@
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
+        <!-- The target Tomcat supplies the servlet container, so the embedded
+             one must not be packaged into the WAR. Still on the test and
+             IDE-run classpath thanks to "provided". -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -43,6 +53,9 @@
     </dependencies>
 
     <build>
+        <!-- Drops the version from the artifact name so the deployed context
+             path stays /sctrading across releases. -->
+        <finalName>sctrading</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

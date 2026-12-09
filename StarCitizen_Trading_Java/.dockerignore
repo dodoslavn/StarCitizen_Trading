@@ -1,5 +1,0 @@
-target/
-*.log
-trading.log.*
-application-local.yml
-.gitignore

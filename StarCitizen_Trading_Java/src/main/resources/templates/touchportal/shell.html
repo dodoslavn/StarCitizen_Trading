@@ -9,7 +9,7 @@
         <script th:if="${refreshMs > 0}" th:inline="javascript">
             setTimeout(() => location.reload(), [[${refreshMs}]]);
         </script>
-        <link rel="stylesheet" type="text/css" href="/touchportal.css">
+        <link rel="stylesheet" type="text/css" th:href="@{/touchportal.css}">
     </head>
     <body>
         <th:block th:replace="${body}"></th:block>

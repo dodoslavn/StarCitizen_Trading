@@ -19,7 +19,7 @@
         var allKey = /*[[${allKey}]]*/ 'All';
         var activeSystem = allKey;
     </script>
-    <script src="/market.js"></script>
+    <script th:src="@{/market.js}"></script>
     <h2>Market Depth</h2>
     <div style="text-align:center;margin-bottom:0.75rem">
         <button th:each="s : ${switcherKeys}" th:id="'btn-' + ${s}" th:attr="data-system=${s}"

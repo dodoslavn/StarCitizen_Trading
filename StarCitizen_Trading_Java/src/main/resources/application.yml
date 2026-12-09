@@ -20,6 +20,9 @@ sctrading:
     max-inventory-url: https://scpages.github.io/trading_data/data/max_inventory.json
     max-inventory-refresh-minutes: 30
 
+# Only used when running the WAR directly for development
+# (java -jar / mvn spring-boot:run). Deployed to Tomcat these are ignored —
+# the connector in Tomcat's server.xml governs the bind address and port.
 server:
   address: 127.0.0.1
   port: 3000

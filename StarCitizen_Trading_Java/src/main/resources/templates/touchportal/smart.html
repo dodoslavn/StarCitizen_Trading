@@ -7,7 +7,7 @@
     <p style="text-align: center; color: #888;">Ranked by aUEC/hour (profit discounted for data age and route risk), profit, or ROI - filtered to routes your ship can actually fly and afford, with an estimated door-to-door trip time.</p>
     <div id="top">
         <div class="button-group">
-            <form method="get" action="/touchportal/smart" style="display: inline-block;">
+            <form method="get" th:action="@{/touchportal/smart}" style="display: inline-block;">
                 <input th:each="h : ${hiddenInputs}" type="hidden"
                        th:name="${h.key}" th:value="${h.value}">
                 <input type="number" name="wallet" placeholder="Wallet (aUEC, blank = unlimited)"
@@ -17,28 +17,28 @@
             </form>
         </div>
         <div class="button-group">
-            <a th:each="l : ${sortLinks}" th:href="${l.url}"
+            <a th:each="l : ${sortLinks}" th:href="@{${l.url}}"
                th:style="${l.active}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
                th:text="${l.label}"></a>
         </div>
         <div class="button-group">
-            <a th:each="l : ${systemLinks}" th:href="${l.url}"
+            <a th:each="l : ${systemLinks}" th:href="@{${l.url}}"
                th:style="${l.active}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
                th:text="${l.label}"></a>
         </div>
         <div class="button-group">
-            <a th:each="l : ${toggleLinks}" th:href="${l.url}"
+            <a th:each="l : ${toggleLinks}" th:href="@{${l.url}}"
                th:style="${l.active}
                    ? 'background-color: #4ab8ff; font-weight: bold;'
                    : 'background-color: #006fdd;'"
                th:text="${l.label}"></a>
         </div>
         <div class="button-group">
-            <a th:if="${changeShipUrl != null}" th:href="${changeShipUrl}"
+            <a th:if="${changeShipUrl != null}" th:href="@{${changeShipUrl}}"
                style="background-color: #444;" th:text="${changeShipLabel}"></a>
         </div>
     </div>
