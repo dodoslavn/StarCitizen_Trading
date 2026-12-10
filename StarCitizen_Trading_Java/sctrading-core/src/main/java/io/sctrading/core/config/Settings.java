@@ -66,6 +66,7 @@ public final class Settings {
     }
     public String version()             { return get("app.version", "dev"); }
     public String sentryDsn()           { return get("sentry.dsn", ""); }
+    public String sentryFrontendDsn()   { return get("sentry.frontend-dsn", sentryDsn()); }
     public String sentryEnvironment()   { return get("sentry.environment", "production"); }
     public String appAuthor()           { return get("app.author", ""); }
     public String appContact()          { return get("app.contact", ""); }

@@ -13,4 +13,8 @@
         <link rel="stylesheet" type="text/css" href="${ctx}/assets/default.css" media="screen">
         <meta http-equiv="refresh" content="1800">
         <link rel="icon" href="${ctx}/assets/favicon.ico">
+        <c:if test="${not empty applicationScope.sentryFrontendDsn}">
+        <script src="https://browser.sentry-cdn.com/8/bundle.min.js" crossorigin="anonymous"></script>
+        <script>Sentry.init({ dsn: "${fn:escapeXml(applicationScope.sentryFrontendDsn)}", environment: "${fn:escapeXml(applicationScope.sentryEnvironment)}" });</script>
+        </c:if>
     </head>

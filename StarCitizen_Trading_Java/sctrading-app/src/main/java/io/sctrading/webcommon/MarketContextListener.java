@@ -31,6 +31,12 @@ public class MarketContextListener implements ServletContextListener {
         sentry = SentryReporter.from(context.settings());
         event.getServletContext().setAttribute(MARKET_ATTR, context);
         event.getServletContext().setAttribute(SENTRY_ATTR, sentry);
+        String feDsn = context.settings().sentryFrontendDsn();
+        if (!feDsn.isBlank()) {
+            event.getServletContext().setAttribute("sentryFrontendDsn", feDsn);
+            event.getServletContext().setAttribute("sentryEnvironment",
+                    context.settings().sentryEnvironment());
+        }
         context.start();
     }
 
