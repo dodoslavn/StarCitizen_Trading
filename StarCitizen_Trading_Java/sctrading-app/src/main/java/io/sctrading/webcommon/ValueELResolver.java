@@ -8,7 +8,6 @@ import java.beans.FeatureDescriptor;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
-import java.lang.reflect.RecordComponent;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -94,36 +93,43 @@ public final class ValueELResolver extends ELResolver {
         return base.getClass().isRecord() || base instanceof Enum<?>;
     }
 
-    /**
-     * Record components plus any other public no-argument accessor, so a
-     * derived value like {@code margin()} reads the same way in a view as a
-     * stored one like {@code commodity()}. Whether a figure is held or
-     * computed is the type's business, not the template's.
-     */
+    // Two passes: first registers every method by its exact name; second lets
+    // bean getters (getXxx/isXxx) claim their logical property name, which
+    // unconditionally overrides any same-named raw record accessor added in
+    // pass one. getMethods() ordering is undefined, so a single-pass putIfAbsent
+    // is not safe — the accessor could win just by arriving first.
     private static Map<String, MethodHandle> mapAccessors(Class<?> type) {
         Map<String, MethodHandle> handles = new ConcurrentHashMap<>();
         MethodHandles.Lookup lookup = MethodHandles.publicLookup();
 
-        RecordComponent[] components = type.getRecordComponents();
-        for (RecordComponent component : components == null ? new RecordComponent[0] : components) {
+        for (Method method : type.getMethods()) {
+            if (method.getParameterCount() != 0) continue;
+            if (method.getReturnType() == void.class) continue;
+            if (method.getDeclaringClass() == Object.class) continue;
             try {
-                handles.put(component.getName(), lookup.unreflect(component.getAccessor()));
-            } catch (IllegalAccessException e) {
-                // A non-public record simply stays invisible to the view.
-            }
+                handles.put(method.getName(), lookup.unreflect(method));
+            } catch (IllegalAccessException ignored) {}
         }
 
         for (Method method : type.getMethods()) {
             if (method.getParameterCount() != 0) continue;
             if (method.getReturnType() == void.class) continue;
             if (method.getDeclaringClass() == Object.class) continue;
-            if (handles.containsKey(method.getName())) continue;
+            String prop = beanPropertyName(method.getName());
+            if (prop == null) continue;
             try {
-                handles.put(method.getName(), lookup.unreflect(method));
-            } catch (IllegalAccessException e) {
-                // Not reachable from here; skip it.
-            }
+                handles.put(prop, lookup.unreflect(method));
+            } catch (IllegalAccessException ignored) {}
         }
+
         return handles;
+    }
+
+    private static String beanPropertyName(String name) {
+        if (name.startsWith("get") && name.length() > 3)
+            return Character.toLowerCase(name.charAt(3)) + name.substring(4);
+        if (name.startsWith("is") && name.length() > 2)
+            return Character.toLowerCase(name.charAt(2)) + name.substring(3);
+        return null;
     }
 }

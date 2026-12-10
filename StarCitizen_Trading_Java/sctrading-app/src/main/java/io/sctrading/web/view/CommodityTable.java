@@ -362,22 +362,13 @@ public final class CommodityTable {
 
     // ── Spread ──────────────────────────────────────────────────────────────
 
-    public record Spread(double rawPerScu, double rawPercent, String buyAt, String sellAt,
-                         double rawPerScuReal, double rawPercentReal) {
+    public record Spread(double perScu, double percent, String buyAt, String sellAt,
+                         double perScuReal, double percentReal) {
 
-        public String getPerScu()     { return Numbers.readable(rawPerScu); }
-        public String getPercent()    { return Numbers.decimals(rawPercent, 2); }
-        public String getBuyAt()      { return buyAt; }
-        public String getSellAt()     { return sellAt; }
-
-        /** Left sidebar primary value: avg-filtered spread, or "-". */
-        public String getPerScuReal() {
-            return Double.isNaN(rawPerScuReal) ? "-" : Numbers.readable(rawPerScuReal);
-        }
-        /** Right sidebar primary value: avg-filtered percent, or "-". */
-        public String getPercentReal() {
-            return Double.isNaN(rawPercentReal) ? "-" : Numbers.decimals(rawPercentReal, 2);
-        }
+        public String getPerScu()      { return Numbers.readable(perScu); }
+        public String getPercent()     { return Numbers.decimals(percent, 2); }
+        public String getPerScuReal()  { return Double.isNaN(perScuReal)  ? "-" : Numbers.readable(perScuReal); }
+        public String getPercentReal() { return Double.isNaN(percentReal) ? "-" : Numbers.decimals(percentReal, 2); }
 
         static Spread between(List<Row> buyRows, List<Row> sellRows) {
             if (buyRows.isEmpty() || sellRows.isEmpty()) return null;

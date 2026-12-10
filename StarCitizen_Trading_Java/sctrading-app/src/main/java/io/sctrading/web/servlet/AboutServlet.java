@@ -24,7 +24,6 @@ public class AboutServlet extends BaseServlet {
         request.setAttribute("author", settings().appAuthor());
         request.setAttribute("contact", settings().appContact());
         request.setAttribute("sourceUrl", settings().appSourceUrl());
-        request.setAttribute("pageTitle", "About");
         render(request, response, "about");
     }
 }
