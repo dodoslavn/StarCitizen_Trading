@@ -9,11 +9,16 @@
   <h1>About SC Trading</h1>
 
   <dl class="facts">
-    <dt>Author</dt><dd>Dodoslav Novak</dd>
-    <dt>Contact</dt><dd><a href="mailto:admin@dodoslav.eu">admin@dodoslav.eu</a></dd>
+    <c:if test="${not empty author}">
+      <dt>Author</dt><dd><c:out value="${author}" /></dd>
+    </c:if>
+    <c:if test="${not empty contact}">
+      <dt>Contact</dt><dd><a href="mailto:<c:out value='${contact}' />"><c:out value="${contact}" /></a></dd>
+    </c:if>
     <dt>Data</dt><dd><a href="https://uexcorp.space/" rel="noopener" target="_blank">UEX Corp API</a></dd>
-    <dt>Source</dt>
-    <dd><a href="https://github.com/dodoslavn/StarCitizen_Trading" rel="noopener" target="_blank">GitHub</a> &middot; GPL v2</dd>
+    <c:if test="${not empty sourceUrl}">
+      <dt>Source</dt><dd><a href="<c:out value='${sourceUrl}' />" rel="noopener" target="_blank"><c:out value="${sourceUrl}" /></a></dd>
+    </c:if>
   </dl>
 
   <h2>Current data</h2>
@@ -32,7 +37,7 @@
   </div>
   <p class="muted">${coverage}% of commodity/terminal pairs have a measured capacity.</p>
 
-  <p class="footnote">&copy; 2026 &middot; version <c:out value="${version}" /></p>
+  <p class="footnote">Version <c:out value="${version}" /></p>
 </main>
 </body>
 </html>

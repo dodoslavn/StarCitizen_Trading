@@ -8,31 +8,31 @@
     <description>Formatting helpers shared by the SC Trading views.</description>
     <tlib-version>1.0</tlib-version>
     <short-name>sc</short-name>
-    <uri>https://dodoslav.eu/sctrading/tags</uri>
+    <uri>urn:sctrading:tags</uri>
 
     <function>
         <name>num</name>
-        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-class>io.sctrading.webcommon.ViewFunctions</function-class>
         <function-signature>java.lang.String num(double)</function-signature>
     </function>
     <function>
         <name>round</name>
-        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-class>io.sctrading.webcommon.ViewFunctions</function-class>
         <function-signature>java.lang.String round(double)</function-signature>
     </function>
     <function>
         <name>decimals</name>
-        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-class>io.sctrading.webcommon.ViewFunctions</function-class>
         <function-signature>java.lang.String decimals(double, int)</function-signature>
     </function>
     <function>
         <name>duration</name>
-        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-class>io.sctrading.webcommon.ViewFunctions</function-class>
         <function-signature>java.lang.String duration(double)</function-signature>
     </function>
     <function>
         <name>percent</name>
-        <function-class>eu.dodoslav.sctrading.webcommon.ViewFunctions</function-class>
+        <function-class>io.sctrading.webcommon.ViewFunctions</function-class>
         <function-signature>java.lang.String percent(int)</function-signature>
     </function>
 </taglib>

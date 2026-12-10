@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>eu.dodoslav.sctrading</groupId>
+    <groupId>io.sctrading</groupId>
     <artifactId>sctrading-parent</artifactId>
     <version>2.0.0</version>
     <packaging>pom</packaging>
@@ -94,7 +94,7 @@
             </dependency>
 
             <dependency>
-                <groupId>eu.dodoslav.sctrading</groupId>
+                <groupId>io.sctrading</groupId>
                 <artifactId>sctrading-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
