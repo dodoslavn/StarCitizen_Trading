@@ -39,7 +39,7 @@ public record Location(
         for (String part : new String[]{system, planet, moon, orbit, spaceStation, city, outpost}) {
             if (part == null || part.isEmpty()) continue;
             if (sb.indexOf(part) >= 0) continue;
-            if (sb.length() > 0) sb.append(" > ");
+            if (sb.length() > 0) sb.append(" › ");
             sb.append(part);
         }
         return sb.toString();

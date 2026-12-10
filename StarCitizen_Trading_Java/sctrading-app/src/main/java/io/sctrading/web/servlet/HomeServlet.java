@@ -38,11 +38,11 @@ public class HomeServlet extends BaseServlet {
 
         List<CommodityTable> byValue = new ArrayList<>(tradeable);
         byValue.sort(Comparator.comparingDouble(
-                (CommodityTable t) -> t.getSpread().perScu()).reversed());
+                (CommodityTable t) -> t.getSpread().rawPerScu()).reversed());
 
         List<CommodityTable> byMargin = new ArrayList<>(tradeable);
         byMargin.sort(Comparator.comparingDouble(
-                (CommodityTable t) -> t.getSpread().percent()).reversed());
+                (CommodityTable t) -> t.getSpread().rawPercent()).reversed());
 
         request.setAttribute("tables", tables);
         request.setAttribute("byValue", byValue);

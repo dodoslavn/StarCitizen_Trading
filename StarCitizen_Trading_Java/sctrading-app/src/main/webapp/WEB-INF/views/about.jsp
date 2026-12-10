@@ -1,43 +1,38 @@
 <%@ include file="layout-head.jspf" %>
-<body>
-<nav class="topbar">
-  <a href="${ctx}/">Commodities</a>
-  <a href="${ctx}/about" class="current">About</a>
-</nav>
+    <body>
 
-<main class="card prose">
-  <h1>About SC Trading</h1>
+    <div class="about-page about-container">
+        <h1>About SCTrading</h1>
 
-  <dl class="facts">
-    <c:if test="${not empty author}">
-      <dt>Author</dt><dd><c:out value="${author}" /></dd>
-    </c:if>
-    <c:if test="${not empty contact}">
-      <dt>Contact</dt><dd><a href="mailto:<c:out value='${contact}' />"><c:out value="${contact}" /></a></dd>
-    </c:if>
-    <dt>Data</dt><dd><a href="https://uexcorp.space/" rel="noopener" target="_blank">UEX Corp API</a></dd>
-    <c:if test="${not empty sourceUrl}">
-      <dt>Source</dt><dd><a href="<c:out value='${sourceUrl}' />" rel="noopener" target="_blank"><c:out value="${sourceUrl}" /></a></dd>
-    </c:if>
-  </dl>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.3rem 1.5rem;margin-bottom:1.5rem">
+            <c:if test="${not empty author}">
+            <span style="color:#aaa">Author</span>      <span><c:out value="${author}" /></span>
+            </c:if>
+            <c:if test="${not empty contact}">
+            <span style="color:#aaa">Contact</span>     <span><a href="mailto:<c:out value='${contact}' />"><c:out value="${contact}" /></a></span>
+            </c:if>
+            <span style="color:#aaa">Data</span>        <span><a href="https://uexcorp.space/" target="_blank" rel="noopener">UEX Corp API</a></span>
+            <c:if test="${not empty sourceUrl}">
+            <span style="color:#aaa">Source</span>      <span><a href="<c:out value='${sourceUrl}' />" target="_blank" rel="noopener"><c:out value="${sourceUrl}" /></a></span>
+            </c:if>
+        </div>
 
-  <h2>Current data</h2>
-  <dl class="facts">
-    <dt>Game version</dt><dd><c:out value="${empty gameVersion ? 'unknown' : gameVersion}" /></dd>
-    <dt>Commodities</dt><dd>${commodityCount}</dd>
-    <dt>Terminals</dt><dd>${terminalCount}</dd>
-  </dl>
+        <div style="margin-bottom:1.5rem">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.85rem;color:#aaa">
+                <span>Max inventory coverage</span>
+                <span style="color:#fff">${coverage}%</span>
+            </div>
+            <div style="background:#2e2e2e;border-radius:0.25rem;height:6px;overflow:hidden">
+                <div style="width:${coverage}%;height:100%;background:#006fdd;border-radius:0.25rem"></div>
+            </div>
+        </div>
 
-  <p class="muted">
-    Terminal capacities are measured from reported history where possible and
-    estimated otherwise. Estimates are marked with a tilde.
-  </p>
-  <div class="meter" role="img" aria-label="Measured capacity coverage ${coverage} percent">
-    <div class="meter-fill" style="width: ${coverage}%"></div>
-  </div>
-  <p class="muted">${coverage}% of commodity/terminal pairs have a measured capacity.</p>
+        <div style="margin-bottom:1.5rem;font-size:0.9rem;color:#aaa">
+            <div>Game version: <c:out value="${empty gameVersion ? 'unknown' : gameVersion}" /></div>
+            <div>Commodities: ${commodityCount} &nbsp;&middot;&nbsp; Terminals: ${terminalCount}</div>
+        </div>
 
-  <p class="footnote">Version <c:out value="${version}" /></p>
-</main>
-</body>
+        <p class="footer-text">Version <c:out value="${version}" /></p>
+    </div>
+    </body>
 </html>

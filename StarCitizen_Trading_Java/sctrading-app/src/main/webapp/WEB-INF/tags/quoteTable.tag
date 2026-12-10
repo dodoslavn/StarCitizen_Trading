@@ -1,32 +1,27 @@
 <%--
-  One side of a commodity's trade: the terminals, their price and how full
-  they are. Used for both the buy and the sell column.
+  One side of a commodity's trade: sell-to or buy-from terminals.
+  label: "Demand" for the sell side, "In stock" for the buy side.
 --%>
 <%@ tag pageEncoding="UTF-8" trimDirectiveWhitespaces="true" %>
-<%@ attribute name="rows" required="true" type="java.util.List" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ attribute name="rows"  required="true" type="java.util.List" %>
+<%@ attribute name="label" required="true" type="java.lang.String" %>
+<%@ taglib prefix="c"  uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
-<c:choose>
-  <c:when test="${empty rows}">
-    <p class="empty">No terminals trade this.</p>
-  </c:when>
-  <c:otherwise>
-    <table class="quotes">
-      <thead>
-        <tr><th>Terminal</th><th>Price</th><th>Stock</th></tr>
-      </thead>
-      <tbody>
-        <c:forEach var="r" items="${rows}">
-          <tr class="${r.rowClass}">
-            <td class="terminal"
-                title="<c:out value="${r.terminal}" /> &#10;<c:out value="${r.locationTrail}" /> &#10;Boxes: <c:out value="${r.boxSizes}" /> &#10;Updated: <c:out value="${r.updated}" />">
-              <c:out value="${r.terminal}" />
-            </td>
-            <td class="num" title="<c:out value="${r.priceTitle}" />">${r.price}</td>
-            <td class="num" title="<c:out value="${r.stockTitle}" />">${r.stock}</td>
-          </tr>
-        </c:forEach>
-      </tbody>
-    </table>
-  </c:otherwise>
-</c:choose>
+<table>
+  <tr><th>Location</th><th>Price (avg)</th><th>${fn:escapeXml(label)} (avg)</th></tr>
+  <c:choose>
+    <c:when test="${empty rows}">
+      <tr><td>-</td><td>-</td><td>-</td></tr>
+    </c:when>
+    <c:otherwise>
+      <c:forEach var="r" items="${rows}">
+        <tr class="${fn:escapeXml(r.rowClass)}">
+          <td data-tip="${fn:escapeXml(r.tip)}" data-tname="${fn:escapeXml(r.terminal)}" data-loc="${fn:escapeXml(r.locationTrail)}"><c:out value="${r.terminal}" /></td>
+          <td>${r.price} (~${r.priceAvg})</td>
+          <td title="${fn:escapeXml(r.capacityTitle)}">${r.stock} (~${r.stockAvg}) ${r.capacity}</td>
+        </tr>
+      </c:forEach>
+    </c:otherwise>
+  </c:choose>
+</table>

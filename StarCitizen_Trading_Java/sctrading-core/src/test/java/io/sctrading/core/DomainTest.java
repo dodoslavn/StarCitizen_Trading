@@ -104,7 +104,7 @@ class DomainTest {
     void locationTrailSkipsBlanksAndRepeats() {
         Location location = new Location("Stanton", "ST", "ArcCorp", null,
                 "ArcCorp", null, "Area 18", null);
-        assertEquals("Stanton > ArcCorp > Area 18", location.trail());
+        assertEquals("Stanton › ArcCorp › Area 18", location.trail());
     }
 
     @Test
