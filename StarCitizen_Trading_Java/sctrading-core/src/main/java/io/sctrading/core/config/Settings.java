@@ -2,29 +2,40 @@ package io.sctrading.core.config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Properties;
+import java.util.logging.Logger;
 
-/**
- * Runtime settings, read from {@code sctrading.properties} on the classpath
- * and overridable per key by a system property or an environment variable.
- *
- * Precedence: system property, then environment variable (KEY_IN_CAPS with
- * dots as underscores), then the bundled file. That way a deployment can
- * change anything from Tomcat's setenv.sh without repacking a WAR, and there
- * is no config file to install.
- */
+// Precedence: system property > external config file > bundled defaults.
+// External file path: /etc/sctrading/sctrading.properties (or override with
+// -Dsctrading.config=/path/to/file as a JVM argument).
 public final class Settings {
 
+    private static final Logger log = Logger.getLogger(Settings.class.getName());
     private static final String RESOURCE = "/sctrading.properties";
+    private static final String DEFAULT_CONFIG = "/etc/sctrading/sctrading.properties";
 
-    private final Properties properties = new Properties();
+    private final Properties bundled  = new Properties();
+    private final Properties external = new Properties();
 
     public Settings() {
         try (InputStream in = Settings.class.getResourceAsStream(RESOURCE)) {
-            if (in != null) properties.load(in);
+            if (in != null) bundled.load(in);
         } catch (IOException e) {
             throw new IllegalStateException("Unreadable " + RESOURCE, e);
+        }
+
+        String configPath = System.getProperty("sctrading.config", DEFAULT_CONFIG);
+        Path path = Path.of(configPath);
+        if (Files.exists(path)) {
+            try (InputStream in = Files.newInputStream(path)) {
+                external.load(in);
+                log.info("Loaded config: " + path);
+            } catch (IOException e) {
+                log.warning("Could not read config file " + path + ": " + e.getMessage());
+            }
         }
     }
 
@@ -32,10 +43,10 @@ public final class Settings {
         String fromSystem = System.getProperty(key);
         if (fromSystem != null && !fromSystem.isBlank()) return fromSystem;
 
-        String fromEnv = System.getenv(key.toUpperCase().replace('.', '_'));
-        if (fromEnv != null && !fromEnv.isBlank()) return fromEnv;
+        String fromFile = external.getProperty(key);
+        if (fromFile != null && !fromFile.isBlank()) return fromFile;
 
-        return properties.getProperty(key, fallback);
+        return bundled.getProperty(key, fallback);
     }
 
     public int getInt(String key, int fallback) {
