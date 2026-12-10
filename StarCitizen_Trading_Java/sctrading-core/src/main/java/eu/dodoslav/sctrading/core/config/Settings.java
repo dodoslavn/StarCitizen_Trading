@@ -65,4 +65,6 @@ public final class Settings {
                 "https://scpages.github.io/trading_data/data/max_inventory.json");
     }
     public String version()             { return get("app.version", "dev"); }
+    public String sentryDsn()           { return get("sentry.dsn", ""); }
+    public String sentryEnvironment()   { return get("sentry.environment", "production"); }
 }

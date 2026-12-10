@@ -28,9 +28,7 @@
 
     <modules>
         <module>sctrading-core</module>
-        <module>sctrading-webcommon</module>
-        <module>sctrading-web</module>
-        <module>sctrading-touchportal</module>
+        <module>sctrading-app</module>
     </modules>
 
     <properties>
@@ -98,11 +96,6 @@
             <dependency>
                 <groupId>eu.dodoslav.sctrading</groupId>
                 <artifactId>sctrading-core</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>eu.dodoslav.sctrading</groupId>
-                <artifactId>sctrading-webcommon</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
