@@ -16,8 +16,8 @@ public final class MarketContext {
     private final Settings settings;
     private final MarketService market;
 
-    public MarketContext(String appName) {
-        this.settings = new Settings(appName);
+    public MarketContext() {
+        this.settings = new Settings();
         this.market = new MarketService(settings, new UexClient(settings));
     }
 

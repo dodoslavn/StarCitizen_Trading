@@ -2,50 +2,51 @@ package io.sctrading.core.config;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Properties;
 import java.util.logging.Logger;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.naming.NameClassPair;
+import javax.naming.NamingEnumeration;
+import javax.naming.NamingException;
 
-// Precedence: system property > external config file > bundled defaults.
-// External file path: /etc/sctrading/sctrading.properties (or override with
-// -Dsctrading.config=/path/to/file as a JVM argument).
+// Precedence: system property > JNDI (context.xml) > bundled defaults.
+// Deploy config via /etc/tomcat10/Catalina/localhost/<appName>.xml.
 public final class Settings {
 
     private static final Logger log = Logger.getLogger(Settings.class.getName());
     private static final String RESOURCE = "/sctrading.properties";
 
-    private final Properties bundled  = new Properties();
-    private final Properties external = new Properties();
+    private final Properties bundled = new Properties();
+    private final Properties jndi    = new Properties();
 
-    // appName = WAR file name without .war (e.g. "sctrading")
-    public Settings(String appName) {
+    public Settings() {
         try (InputStream in = Settings.class.getResourceAsStream(RESOURCE)) {
             if (in != null) bundled.load(in);
         } catch (IOException e) {
             throw new IllegalStateException("Unreadable " + RESOURCE, e);
         }
 
-        String configPath = System.getProperty("sctrading.config",
-                "/etc/tomcat10/" + appName + "/sctrading.properties");
-        Path path = Path.of(configPath);
-        if (Files.exists(path)) {
-            try (InputStream in = Files.newInputStream(path)) {
-                external.load(in);
-                log.info("Loaded config: " + path);
-            } catch (IOException e) {
-                log.warning("Could not read config file " + path + ": " + e.getMessage());
+        // Load all String entries from java:comp/env at startup so lookups are free at runtime.
+        try {
+            Context env = (Context) new InitialContext().lookup("java:comp/env");
+            NamingEnumeration<NameClassPair> entries = env.list("");
+            while (entries.hasMore()) {
+                String name = entries.next().getName();
+                Object val = env.lookup(name);
+                if (val instanceof String s) jndi.setProperty(name, s);
             }
-        }
+            if (!jndi.isEmpty()) log.info("Loaded " + jndi.size() + " JNDI config entries");
+        } catch (NamingException ignored) {}
     }
 
     public String get(String key, String fallback) {
         String fromSystem = System.getProperty(key);
         if (fromSystem != null && !fromSystem.isBlank()) return fromSystem;
 
-        String fromFile = external.getProperty(key);
-        if (fromFile != null && !fromFile.isBlank()) return fromFile;
+        String fromJndi = jndi.getProperty(key);
+        if (fromJndi != null && !fromJndi.isBlank()) return fromJndi;
 
         return bundled.getProperty(key, fallback);
     }
