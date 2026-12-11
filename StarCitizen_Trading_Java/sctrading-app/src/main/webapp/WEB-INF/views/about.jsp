@@ -5,16 +5,7 @@
         <h1>About SCTrading</h1>
 
         <div style="display:grid;grid-template-columns:auto 1fr;gap:0.3rem 1.5rem;margin-bottom:1.5rem">
-            <c:if test="${not empty author}">
-            <span style="color:#aaa">Author</span>      <span><c:out value="${author}" /></span>
-            </c:if>
-            <c:if test="${not empty contact}">
-            <span style="color:#aaa">Contact</span>     <span><a href="mailto:<c:out value='${contact}' />"><c:out value="${contact}" /></a></span>
-            </c:if>
             <span style="color:#aaa">Data</span>        <span><a href="https://uexcorp.space/" target="_blank" rel="noopener">UEX Corp API</a></span>
-            <c:if test="${not empty sourceUrl}">
-            <span style="color:#aaa">Source</span>      <span><a href="<c:out value='${sourceUrl}' />" target="_blank" rel="noopener"><c:out value="${sourceUrl}" /></a></span>
-            </c:if>
         </div>
 
         <div style="margin-bottom:1.5rem">

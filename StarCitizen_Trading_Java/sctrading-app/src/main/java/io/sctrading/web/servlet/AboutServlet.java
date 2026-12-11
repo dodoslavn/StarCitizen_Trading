@@ -21,9 +21,6 @@ public class AboutServlet extends BaseServlet {
         request.setAttribute("terminalCount",
                 snapshot().quotes().stream().map(q -> q.terminal().id()).distinct().count());
         request.setAttribute("commodityCount", snapshot().commodities().size());
-        request.setAttribute("author", settings().appAuthor());
-        request.setAttribute("contact", settings().appContact());
-        request.setAttribute("sourceUrl", settings().appSourceUrl());
         render(request, response, "about");
     }
 }
