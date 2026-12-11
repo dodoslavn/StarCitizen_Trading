@@ -15,19 +15,20 @@ public final class Settings {
 
     private static final Logger log = Logger.getLogger(Settings.class.getName());
     private static final String RESOURCE = "/sctrading.properties";
-    private static final String DEFAULT_CONFIG = "/etc/sctrading/sctrading.properties";
 
     private final Properties bundled  = new Properties();
     private final Properties external = new Properties();
 
-    public Settings() {
+    // appName = WAR file name without .war (e.g. "sctrading")
+    public Settings(String appName) {
         try (InputStream in = Settings.class.getResourceAsStream(RESOURCE)) {
             if (in != null) bundled.load(in);
         } catch (IOException e) {
             throw new IllegalStateException("Unreadable " + RESOURCE, e);
         }
 
-        String configPath = System.getProperty("sctrading.config", DEFAULT_CONFIG);
+        String configPath = System.getProperty("sctrading.config",
+                "/etc/tomcat10/" + appName + "/sctrading.properties");
         Path path = Path.of(configPath);
         if (Files.exists(path)) {
             try (InputStream in = Files.newInputStream(path)) {

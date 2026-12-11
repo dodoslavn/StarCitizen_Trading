@@ -27,7 +27,10 @@ public class MarketContextListener implements ServletContextListener {
                 .getJspApplicationContext(event.getServletContext())
                 .addELResolver(new ValueELResolver());
 
-        context = new MarketContext();
+        String appName = event.getServletContext().getContextPath().replaceFirst("^/", "");
+        event.getServletContext().setAttribute("appName", appName.isEmpty() ? "ROOT" : appName);
+
+        context = new MarketContext(appName);
         sentry = SentryReporter.from(context.settings());
         event.getServletContext().setAttribute(MARKET_ATTR, context);
         event.getServletContext().setAttribute(SENTRY_ATTR, sentry);
