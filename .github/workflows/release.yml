@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build WAR
+        run: mvn -f StarCitizen_Trading_Java/pom.xml package -DskipTests
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StarCitizen_Trading_Java/sctrading-app/target/sctrading.war
