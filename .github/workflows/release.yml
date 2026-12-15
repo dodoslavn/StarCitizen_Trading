@@ -24,19 +24,12 @@ jobs:
       - name: Set version from tag
         run: |
           VERSION=${GITHUB_REF_NAME#v}
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mvn -f StarCitizen_Trading_Java/pom.xml versions:set -DnewVersion="$VERSION" -DgenerateBackupPoms=false
 
       - name: Build WAR
         run: mvn -f StarCitizen_Trading_Java/pom.xml package -DskipTests
 
-      - name: Prepare WAR artifacts
-        run: |
-          cp StarCitizen_Trading_Java/sctrading-app/target/sctrading.war StarCitizen_Trading_Java/sctrading-app/target/sctrading##${VERSION}.war
-
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            StarCitizen_Trading_Java/sctrading-app/target/sctrading.war
-            StarCitizen_Trading_Java/sctrading-app/target/sctrading##${{ env.VERSION }}.war
+          files: StarCitizen_Trading_Java/sctrading-app/target/sctrading.war
