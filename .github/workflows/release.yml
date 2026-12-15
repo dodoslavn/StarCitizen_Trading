@@ -21,6 +21,11 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Set version from tag
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          mvn -f StarCitizen_Trading_Java/pom.xml versions:set -DnewVersion="$VERSION" -DgenerateBackupPoms=false
+
       - name: Build WAR
         run: mvn -f StarCitizen_Trading_Java/pom.xml package -DskipTests
 

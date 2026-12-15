@@ -18,6 +18,15 @@
         be unit tested on its own and reused by both web applications.
     </description>
 
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
     <dependencies>
         <!-- Provided by Tomcat's shared lib; see the parent POM. -->
         <dependency>
