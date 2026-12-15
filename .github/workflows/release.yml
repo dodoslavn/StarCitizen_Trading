@@ -30,10 +30,13 @@ jobs:
       - name: Build WAR
         run: mvn -f StarCitizen_Trading_Java/pom.xml package -DskipTests
 
-      - name: Rename WAR with version for Tomcat
-        run: mv StarCitizen_Trading_Java/sctrading-app/target/sctrading.war StarCitizen_Trading_Java/sctrading-app/target/sctrading##${VERSION}.war
+      - name: Prepare WAR artifacts
+        run: |
+          cp StarCitizen_Trading_Java/sctrading-app/target/sctrading.war StarCitizen_Trading_Java/sctrading-app/target/sctrading##${VERSION}.war
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          files: StarCitizen_Trading_Java/sctrading-app/target/sctrading##${{ env.VERSION }}.war
+          files: |
+            StarCitizen_Trading_Java/sctrading-app/target/sctrading.war
+            StarCitizen_Trading_Java/sctrading-app/target/sctrading##${{ env.VERSION }}.war
