@@ -71,11 +71,16 @@ public final class Settings {
     public Duration priceRefresh()      { return getMinutes("refresh.prices-minutes", 1); }
     public Duration referenceRefresh()  { return getMinutes("refresh.reference-minutes", 60); }
     public Duration capacityRefresh()   { return getMinutes("refresh.capacity-minutes", 30); }
+    public Duration distancesRefresh()  { return getMinutes("refresh.distances-minutes", 1440); }
     public int staleAfterMinutes()      { return getInt("display.stale-after-minutes", 1440); }
     public int veryStaleAfterMinutes()  { return getInt("display.very-stale-after-minutes", 4320); }
     public String capacityUrl() {
         return get("data.capacity-url",
                 "https://scpages.github.io/trading_data/data/max_inventory.json");
+    }
+    public String distancesUrl() {
+        return get("data.distances-url",
+                "https://scpages.github.io/trading_data/data/terminal-distances.json");
     }
     public String version()             { return get("app.version", "dev"); }
     public String sentryDsn()           { return get("sentry.dsn", ""); }

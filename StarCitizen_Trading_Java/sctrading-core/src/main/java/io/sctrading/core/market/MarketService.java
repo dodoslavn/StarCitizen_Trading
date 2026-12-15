@@ -11,9 +11,6 @@ import io.sctrading.core.uex.UexClient;
 import io.sctrading.core.uex.UexMapper;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
@@ -64,10 +61,8 @@ public final class MarketService {
         return snapshot.get();
     }
 
-    /** Loads bundled data, then starts the refresh schedules. Non-blocking. */
+    /** Loads external data, then starts the refresh schedules. Non-blocking. */
     public void start() {
-        distances = loadBundledDistances();
-
         scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
             Thread t = new Thread(r, "sctrading-market-refresh");
             t.setDaemon(true);   // never hold up a Tomcat shutdown
@@ -76,6 +71,7 @@ public final class MarketService {
 
         // Reference data first; prices are useless without terminals to place them.
         scheduler.execute(() -> {
+            refreshDistances();
             refreshReferenceData();
             refreshCapacities();
             refreshPrices();
@@ -87,6 +83,8 @@ public final class MarketService {
                 settings.referenceRefresh().toMillis(), settings.referenceRefresh().toMillis(), TimeUnit.MILLISECONDS);
         scheduler.scheduleWithFixedDelay(this::refreshCapacities,
                 settings.capacityRefresh().toMillis(), settings.capacityRefresh().toMillis(), TimeUnit.MILLISECONDS);
+        scheduler.scheduleWithFixedDelay(this::refreshDistances,
+                settings.distancesRefresh().toMillis(), settings.distancesRefresh().toMillis(), TimeUnit.MILLISECONDS);
     }
 
     public void stop() {
@@ -192,18 +190,12 @@ public final class MarketService {
         }
     }
 
-    /** Terminal-to-terminal distances, scanned offline and shipped in the jar. */
-    private Map<String, Double> loadBundledDistances() {
-        try (InputStream in = MarketService.class.getResourceAsStream("/terminal-distances.json")) {
-            if (in == null) {
-                log.info("No bundled distances; trip times will use the fallback heuristic");
-                return Map.of();
-            }
-            JsonObject root = com.google.gson.JsonParser
-                    .parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))
-                    .getAsJsonObject();
-            JsonElement data = root.get("data");
-            if (data == null || !data.isJsonObject()) return Map.of();
+    private void refreshDistances() {
+        String url = settings.distancesUrl();
+        try {
+            JsonObject body = uex.getJson(url);
+            JsonElement data = body.get("data");
+            if (data == null || !data.isJsonObject()) return;
 
             Map<String, Double> loaded = new HashMap<>();
             for (Map.Entry<String, JsonElement> e : data.getAsJsonObject().entrySet()) {
@@ -213,11 +205,10 @@ public final class MarketService {
                     // skip the bad pair, keep the rest
                 }
             }
-            log.info("Loaded " + loaded.size() + " terminal distances");
-            return Map.copyOf(loaded);
+            distances = Map.copyOf(loaded);
+            log.info("Distances refreshed: " + loaded.size() + " pairs");
         } catch (IOException | RuntimeException e) {
-            log.warning("Could not read bundled distances: " + e.getMessage());
-            return Map.of();
+            log.warning("Distance refresh failed, trip times will use the fallback heuristic: " + e.getMessage());
         }
     }
 }
