@@ -14,7 +14,7 @@
         <meta http-equiv="refresh" content="1800">
         <link rel="icon" href="${ctx}/assets/favicon.ico">
         <c:if test="${not empty applicationScope.sentryFrontendDsn}">
-        <script src="https://browser.sentry-cdn.com/8/bundle.min.js" crossorigin="anonymous" onerror="window.Sentry=null"></script>
-        <script>window.Sentry && Sentry.init({ dsn: "${fn:escapeXml(applicationScope.sentryFrontendDsn)}", environment: "${fn:escapeXml(applicationScope.sentryEnvironment)}" });</script>
+        <script src="${ctx}/assets/sentry-bundle.min.js"></script>
+        <script>Sentry.init({ dsn: "${fn:escapeXml(applicationScope.sentryFrontendDsn)}", environment: "${fn:escapeXml(applicationScope.sentryEnvironment)}" });</script>
         </c:if>
     </head>
