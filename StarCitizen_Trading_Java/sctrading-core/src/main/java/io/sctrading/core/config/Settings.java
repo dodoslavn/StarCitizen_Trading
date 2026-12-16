@@ -2,24 +2,22 @@ package io.sctrading.core.config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Properties;
 import java.util.logging.Logger;
-import javax.naming.Context;
-import javax.naming.InitialContext;
-import javax.naming.NameClassPair;
-import javax.naming.NamingEnumeration;
-import javax.naming.NamingException;
 
-// Precedence: system property > JNDI (context.xml) > bundled defaults.
-// Deploy config via /etc/tomcat10/Catalina/localhost/<appName>.xml.
+// Precedence: external file → system property → env var → bundled defaults.
+// External config: /etc/tomcat10/sctrading/sctrading.properties
 public final class Settings {
 
     private static final Logger log = Logger.getLogger(Settings.class.getName());
+    private static final Path PROPS_FILE = Path.of("/etc/tomcat10/sctrading/sctrading.properties");
     private static final String RESOURCE = "/sctrading.properties";
 
     private final Properties bundled = new Properties();
-    private final Properties jndi    = new Properties();
+    private final Properties file    = new Properties();
 
     public Settings() {
         try (InputStream in = Settings.class.getResourceAsStream(RESOURCE)) {
@@ -28,27 +26,27 @@ public final class Settings {
             throw new IllegalStateException("Unreadable " + RESOURCE, e);
         }
 
-        // Load all String entries from java:comp/env at startup so lookups are free at runtime.
-        try {
-            Context env = (Context) new InitialContext().lookup("java:comp/env");
-            NamingEnumeration<NameClassPair> entries = env.list("");
-            while (entries.hasMore()) {
-                String name = entries.next().getName();
-                Object val = env.lookup(name);
-                if (val instanceof String s) jndi.setProperty(name, s);
-            }
-            if (!jndi.isEmpty()) log.info("Loaded " + jndi.size() + " JNDI config entries");
-        } catch (NamingException ignored) {}
+        try (var in = Files.newInputStream(PROPS_FILE)) {
+            file.load(in);
+            log.info("Loaded config from " + PROPS_FILE);
+        } catch (IOException ignored) {}
     }
 
     public String get(String key, String fallback) {
-        String fromSystem = System.getProperty(key);
-        if (fromSystem != null && !fromSystem.isBlank()) return fromSystem;
+        String v = file.getProperty(key);
+        if (v != null && !v.isBlank()) return v;
 
-        String fromJndi = jndi.getProperty(key);
-        if (fromJndi != null && !fromJndi.isBlank()) return fromJndi;
+        v = System.getProperty(key);
+        if (v != null && !v.isBlank()) return v;
+
+        v = System.getenv(toEnvKey(key));
+        if (v != null && !v.isBlank()) return v;
 
         return bundled.getProperty(key, fallback);
+    }
+
+    private static String toEnvKey(String key) {
+        return key.toUpperCase().replace('.', '_').replace('-', '_');
     }
 
     public int getInt(String key, int fallback) {
@@ -83,6 +81,7 @@ public final class Settings {
                 "https://scpages.github.io/trading_data/data/terminal-distances.json");
     }
     public String version()             { return get("app.version", "dev"); }
+    public String baseUrl()             { return get("app.base-url", "").replaceAll("/$", ""); }
     public String sentryDsn()           { return get("sentry.dsn", ""); }
     public String sentryFrontendDsn()   { return get("sentry.frontend-dsn", sentryDsn()); }
     public String sentryEnvironment()   { return get("sentry.environment", "production"); }
