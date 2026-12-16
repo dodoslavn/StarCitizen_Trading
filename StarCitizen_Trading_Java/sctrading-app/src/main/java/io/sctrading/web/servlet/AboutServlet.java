@@ -15,6 +15,7 @@ public class AboutServlet extends BaseServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        response.setHeader("Cache-Control", "public, max-age=60");
         request.setAttribute("version", settings().version());
         request.setAttribute("gameVersion", snapshot().gameVersion());
         request.setAttribute("coverage", snapshot().capacityCoveragePercent());

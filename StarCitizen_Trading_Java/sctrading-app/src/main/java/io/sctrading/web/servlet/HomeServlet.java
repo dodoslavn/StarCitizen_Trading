@@ -25,6 +25,9 @@ public class HomeServlet extends BaseServlet {
 
         if (awaitingData(request, response)) return;
 
+        // Market data refreshes every minute; allow Cloudflare / Apache to cache the page accordingly.
+        response.setHeader("Cache-Control", "public, max-age=60");
+
         MarketSnapshot market = snapshot();
         List<CommodityTable> tables = new ArrayList<>();
 
