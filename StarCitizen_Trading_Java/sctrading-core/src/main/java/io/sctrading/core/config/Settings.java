@@ -81,6 +81,7 @@ public final class Settings {
                 "https://scpages.github.io/trading_data/data/terminal-distances.json");
     }
     public String version()             { return get("app.version", "dev"); }
+    public String baseUrl()             { return get("app.base-url", "").replaceAll("/$", ""); }
     public String sentryDsn()           { return get("sentry.dsn", ""); }
     public String sentryFrontendDsn()   { return get("sentry.frontend-dsn", sentryDsn()); }
     public String sentryEnvironment()   { return get("sentry.environment", "production"); }

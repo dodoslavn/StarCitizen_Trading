@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.net.URI;
 
 public abstract class BaseServlet extends HttpServlet {
 
@@ -43,7 +44,7 @@ public abstract class BaseServlet extends HttpServlet {
     protected void render(HttpServletRequest request, HttpServletResponse response, String view)
             throws ServletException, IOException {
         response.setContentType("text/html; charset=UTF-8");
-        request.setAttribute("ctx", request.getContextPath());
+        request.setAttribute("ctx", resolveCtx(request));
         request.getRequestDispatcher("/WEB-INF/views/" + view + ".jsp").forward(request, response);
     }
 
@@ -99,5 +100,19 @@ public abstract class BaseServlet extends HttpServlet {
         if (raw == null) return "";
         String cleaned = raw.toLowerCase().replaceAll("[^a-z0-9\\-]", "");
         return cleaned.length() > 50 ? cleaned.substring(0, 50) : cleaned;
+    }
+
+    // When accessed via the configured base URL (reverse-proxy mode), the context
+    // path is invisible to the browser, so links must not include it.
+    private String resolveCtx(HttpServletRequest request) {
+        String baseUrl = settings().baseUrl();
+        if (baseUrl.isBlank()) return request.getContextPath();
+        try {
+            String configuredHost = URI.create(baseUrl).getHost();
+            return request.getServerName().equalsIgnoreCase(configuredHost)
+                    ? "" : request.getContextPath();
+        } catch (IllegalArgumentException e) {
+            return request.getContextPath();
+        }
     }
 }
