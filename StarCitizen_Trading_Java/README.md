@@ -6,6 +6,11 @@ Star Citizen trading tool. Fetches live price data from [UEX Corp API](https://u
 
 Deploy `sctrading.war` to Tomcat 10. The app is available at `/sctrading/`.
 
+Backend error reporting uses the Sentry Java SDK, which is **not** bundled in the WAR.
+Tomcat must provide `sentry.jar` to the web app through the shared-libs resource
+(`/var/lib/tomcat10/shared-libs/sentry.jar` mounted at `/WEB-INF/lib`, managed by Rex).
+Without the jar the app still starts, with Sentry disabled.
+
 ## Configuration
 
 Configuration is loaded via JNDI from a per-app Tomcat context file:
