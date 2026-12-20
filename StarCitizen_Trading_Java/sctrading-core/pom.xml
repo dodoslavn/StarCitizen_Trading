@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>eu.dodoslav.sctrading</groupId>
+        <groupId>io.sctrading</groupId>
         <artifactId>sctrading-parent</artifactId>
         <version>2.0.0</version>
     </parent>
@@ -17,6 +17,15 @@
         analysis. Deliberately free of any servlet or web dependency so it can
         be unit tested on its own and reused by both web applications.
     </description>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
 
     <dependencies>
         <!-- Provided by Tomcat's shared lib; see the parent POM. -->

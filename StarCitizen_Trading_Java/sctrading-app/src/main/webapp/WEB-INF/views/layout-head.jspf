@@ -1,0 +1,20 @@
+<%--
+  Shared page head for the main site views.
+--%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="false" %>
+<%@ taglib prefix="c"  uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ taglib prefix="sc" tagdir="/WEB-INF/tags" %>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>SCTrading - Star Citizen</title>
+        <link rel="stylesheet" type="text/css" href="${ctx}/assets/default.css" media="screen">
+        <meta http-equiv="refresh" content="1800">
+        <link rel="icon" href="${ctx}/assets/favicon.ico">
+        <c:if test="${not empty applicationScope.sentryFrontendDsn}">
+        <script src="${ctx}/assets/sentry-bundle.min.js"></script>
+        <script>Sentry.init({ dsn: "${fn:escapeXml(applicationScope.sentryFrontendDsn)}", environment: "${fn:escapeXml(applicationScope.sentryEnvironment)}" });</script>
+        </c:if>
+    </head>
