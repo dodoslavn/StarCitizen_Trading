@@ -77,7 +77,8 @@ project modules, and are about 190KB each.
 
 ### Configuration
 
-There is none to install. Every setting has a default in
+Optional file `/etc/tomcat10/sctrading/sctrading.properties` (read first; it
+carries `sentry.dsn`). Otherwise every setting has a default in
 `sctrading-core/src/main/resources/sctrading.properties`, and any key can be
 overridden by a system property or an environment variable (dots to
 underscores, upper-cased). So `SCTRADING_VERSION=$(git rev-parse --short HEAD)`
@@ -88,11 +89,29 @@ This is a deliberate simplification over the Node app, whose deploy script
 had to write `config.json`. It became possible because the only
 secret-bearing section — InfluxDB — turned out to be dead (see §4).
 
+### Sentry
+
+Server-side errors go through the real Sentry SDK (`io.sentry:sentry`), which
+is a `provided` dependency: compiled against, not in the WAR. Tomcat mounts
+`/var/lib/tomcat10/shared-libs` at `/WEB-INF/lib` (Rex `tomcat` module,
+`/etc/tomcat10/context.xml`), and `/usr/share/java/sentry.jar` is kept current
+there by a Rex updater. Each webapp has its own classloader, so its own SDK
+state. `SentryReporter` disables the JVM-wide uncaught-exception handler and
+shutdown hook (they would be shared across webapps) and degrades to "Sentry
+disabled" if the jar is missing or the DSN is invalid, so it never blocks
+startup. The browser Sentry JS bundle is separate and untouched.
+
+**Probing hazard:** `Settings` reads `/etc/tomcat10/sctrading/sctrading.properties`
+and the file wins over `-D`/env, so a probe on the AS2 host uses the real DSN
+and sends events to production Bugsink.
+
 ### Jenkins
 
-Still points at the Node app. Switching means `mvn package` producing two
-WARs rather than one Docker image, plus `mvn test` as its own step so a test
-failure reads as a test failure.
+Job "Star Citizen/Build Tomcat app - SC-Trading" downloads the latest GitHub
+release WAR and deploys it through the Tomcat manager as a parallel
+deployment. Releases come from pushing a `v*` tag (GitHub Actions sets the
+version from the tag). Known issue: the job's undeploy of `/sctrading` fails
+("No context exists"), so old versions stay deployed next to the new one.
 
 ---
 
@@ -224,9 +243,7 @@ populate `conf/`; copy it from the real instance.
 
 ## 7. Open items
 
-- **Not merged.** `master` still deploys the Node app. A master push fires
-  the Jenkins deploy, so merging is an explicit decision.
-- **Jenkins** needs repointing (§2).
+- **Old parallel versions** stay deployed after a release (§2, Jenkins).
 - **Test coverage** is 40 tests over `core`. There are none over the servlet
   or view layer; the browser checks cover that ground manually.
 - **Both apps poll UEX separately** (§1).
