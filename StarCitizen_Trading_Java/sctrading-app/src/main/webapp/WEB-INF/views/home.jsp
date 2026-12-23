@@ -7,8 +7,10 @@
             <td><c:out value="${t.spread.perScuReal}" /> (up to <c:out value="${t.spread.perScu}" />)</td>
         </tr>
 </c:forEach>
-    </table><div style="text-align: center; margin-top: 1rem;"><a class="about-link" href="${ctx}/about">About this website</a>
-<br><a class="about-link" href="${ctx}/tp/">TouchPortal interface</a></div></div> <div id="panel_r"><table class="best"><tr><th>Commodity</th><th>Profit %</th></tr>
+    </table><nav class="main-nav">
+<a class="nav-tile" href="${ctx}/touchportal/">Touch Portal</a>
+<a class="nav-tile" href="${ctx}/about">About</a>
+</nav></div> <div id="panel_r"><table class="best"><tr><th>Commodity</th><th>Profit %</th></tr>
 <c:forEach var="t" items="${byMargin}">
         <tr>
             <td><a href="#${fn:escapeXml(t.anchor)}"><c:out value="${t.commodity}" /></a></td>

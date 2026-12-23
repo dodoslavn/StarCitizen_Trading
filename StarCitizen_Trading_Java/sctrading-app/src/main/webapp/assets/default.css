@@ -213,6 +213,33 @@ div.about-container p.footer-text
     margin: 0.5rem 0;
     }
 
+.main-nav
+    {
+    display: flex;
+    gap: .6rem;
+    margin-top: 1rem;
+    justify-content: center;
+    }
+
+.nav-tile
+    {
+    display: block;
+    background: #006fdd;
+    color: #fff !important;
+    border-radius: .5rem;
+    padding: .8rem 1.5rem;
+    text-align: center;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: background .15s ease;
+    }
+
+.nav-tile:hover
+    {
+    background: #4ab8ff;
+    }
+
 .spacer-right
     {
     margin-right: 3rem;
