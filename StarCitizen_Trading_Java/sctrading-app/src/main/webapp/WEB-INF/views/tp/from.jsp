@@ -1,6 +1,6 @@
 <%@ include file="head.jspf" %>
 <body>
-<nav class="crumbs"><a href="${ctx}/tp/">&larr; Tools</a> <span>Best from here</span></nav>
+<nav class="crumbs"><a href="${ctx}/touchportal/">&larr; Tools</a> <span>Best from here</span></nav>
 
 <section class="filters">
   <div class="filter-row">

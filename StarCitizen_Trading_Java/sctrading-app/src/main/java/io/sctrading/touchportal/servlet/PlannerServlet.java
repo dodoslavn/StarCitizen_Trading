@@ -13,7 +13,7 @@ import java.io.IOException;
  * so they get the price table once and compute in the browser rather than
  * asking the server per keystroke.
  */
-@WebServlet(name = "tp-planner", urlPatterns = {"/tp/chain", "/tp/from"})
+@WebServlet(name = "tp-planner", urlPatterns = {"/touchportal/chain", "/touchportal/best-from", "/tp/chain", "/tp/from"})
 public class PlannerServlet extends TpBaseServlet {
 
     @Override
@@ -22,7 +22,8 @@ public class PlannerServlet extends TpBaseServlet {
 
         if (awaitingData(request, response)) return;
 
-        boolean destinationPicker = request.getServletPath().equals("/tp/from");
+        String path = request.getServletPath();
+        boolean destinationPicker = path.equals("/touchportal/best-from") || path.equals("/tp/from");
 
         request.setAttribute("pageTitle", destinationPicker ? "Best from here" : "Chain planner");
         // Only the destination picker filters by location, so only it pays

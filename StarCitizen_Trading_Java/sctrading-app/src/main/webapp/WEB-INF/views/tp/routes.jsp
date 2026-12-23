@@ -2,7 +2,7 @@
 <body>
 <meta http-equiv="refresh" content="300">
 
-<nav class="crumbs"><a href="${ctx}/tp/">&larr; Tools</a> <span>Routes</span></nav>
+<nav class="crumbs"><a href="${ctx}/touchportal/">&larr; Tools</a> <span>Routes</span></nav>
 
 <%-- Every control is a link carrying the whole filter state, so the page
      needs no scripting and each view is a bookmarkable URL. --%>
@@ -51,7 +51,7 @@
     </details>
   </div>
 
-  <form class="filter-row" method="get" action="${ctx}/tp/routes">
+  <form class="filter-row" method="get" action="${ctx}/touchportal/smart">
     <%-- Hidden fields keep the other filters when the wallet is applied. --%>
     <c:if test="${not empty filters.shipSlug}"><input type="hidden" name="ship" value="${filters.shipSlug}"></c:if>
     <c:if test="${not empty filters.system}"><input type="hidden" name="system" value="<c:out value='${filters.system}' />"></c:if>

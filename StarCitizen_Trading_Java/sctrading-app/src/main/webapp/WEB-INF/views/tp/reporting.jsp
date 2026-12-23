@@ -2,16 +2,16 @@
 <body>
 <meta http-equiv="refresh" content="600">
 
-<nav class="crumbs"><a href="${ctx}/tp/">&larr; Tools</a> <span>Reporting</span></nav>
+<nav class="crumbs"><a href="${ctx}/touchportal/">&larr; Tools</a> <span>Reporting</span></nav>
 
 <section class="filters">
   <div class="filter-row">
     <span class="filter-label">System</span>
     <a class="chip ${empty system ? 'on' : ''}"
-       href="${ctx}/tp/reporting${includeKiosks ? '?kiosks=1' : ''}">any</a>
+       href="${ctx}/touchportal/stale${includeKiosks ? '?kiosks=1' : ''}">any</a>
     <c:forEach var="s" items="${systems}">
       <a class="chip ${system eq s ? 'on' : ''}"
-         href="${ctx}/tp/reporting?system=${s}${includeKiosks ? '&kiosks=1' : ''}"><c:out value="${s}" /></a>
+         href="${ctx}/touchportal/stale?system=${s}${includeKiosks ? '&kiosks=1' : ''}"><c:out value="${s}" /></a>
     </c:forEach>
   </div>
   <div class="filter-row">
@@ -19,7 +19,7 @@
     <%-- Single-item kiosks are hidden by default; they are almost never
          updated and are rarely worth a detour. --%>
     <a class="chip ${includeKiosks ? 'on' : ''}"
-       href="${ctx}/tp/reporting?${empty system ? '' : 'system='}${system}${includeKiosks ? '' : (empty system ? 'kiosks=1' : '&kiosks=1')}">
+       href="${ctx}/touchportal/stale?${empty system ? '' : 'system='}${system}${includeKiosks ? '' : (empty system ? 'kiosks=1' : '&kiosks=1')}">
       ${includeKiosks ? 'shown' : 'hidden'}
     </a>
   </div>

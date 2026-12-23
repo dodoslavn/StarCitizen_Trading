@@ -4,7 +4,7 @@
 
 :root {
     --bg: #000;
-    --surface: #161616;
+    --surface: #111;
     --surface-2: #222;
     --line: #2e2e2e;
     --text: #f0f0f0;
@@ -22,7 +22,7 @@ body {
     padding: .75rem;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.45 system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    font: 16px/1.45 Arial, sans-serif;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -58,11 +58,14 @@ h1, h2 { margin: 0 0 .5rem; }
     display: block;
     background: var(--accent-dark);
     color: #fff;
-    border-radius: 10px;
+    border-radius: .5rem;
     padding: 1.5rem;
     text-align: center;
+    text-decoration: none;
+    transition: filter .15s ease, transform .15s ease;
 }
 
+.tile:hover { background: var(--accent); }
 .tile:active { filter: brightness(1.2); }
 .tile-name { display: block; font-size: 1.35rem; font-weight: 600; }
 .tile-hint { display: block; margin-top: .4rem; font-size: .85rem; opacity: .85; }
@@ -103,15 +106,18 @@ h1, h2 { margin: 0 0 .5rem; }
 .chip {
     display: inline-block;
     padding: .45rem .8rem;
-    border-radius: 999px;
+    border-radius: 8px;
     background: var(--surface-2);
     color: var(--text);
     font-size: .85rem;
     border: none;
     cursor: pointer;
     line-height: 1.2;
+    box-shadow: 0 .1rem .2rem rgba(0, 0, 0, .3);
+    transition: filter .15s ease, transform .15s ease;
 }
 
+.chip:hover { filter: brightness(1.15); transform: translateY(-1px); }
 .chip:active { filter: brightness(1.25); }
 .chip.on { background: var(--accent-dark); color: #fff; font-weight: 600; }
 .chip.small { padding: .3rem .55rem; font-size: .78rem; }
@@ -204,7 +210,7 @@ h1, h2 { margin: 0 0 .5rem; }
 /* ---------- tables ---------- */
 
 table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-th { text-align: left; color: var(--muted); font-size: .72rem; text-transform: uppercase; }
+th { background: var(--accent-dark); border-radius: 3px; text-align: center; color: #fff; font-size: .8rem; }
 th, td { padding: .35rem .4rem; border-bottom: 1px solid var(--line); }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 

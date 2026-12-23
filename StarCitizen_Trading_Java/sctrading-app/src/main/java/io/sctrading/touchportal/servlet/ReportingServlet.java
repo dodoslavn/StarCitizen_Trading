@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Where price data is oldest, so a trip can be planned around reporting it. */
-@WebServlet(name = "tp-reporting", urlPatterns = "/tp/reporting")
+@WebServlet(name = "tp-reporting", urlPatterns = {"/touchportal/stale", "/tp/reporting"})
 public class ReportingServlet extends TpBaseServlet {
 
     @Override

@@ -2,15 +2,15 @@
 <body>
 <meta http-equiv="refresh" content="1800">
 
-<nav class="crumbs"><a href="${ctx}/tp/">&larr; Tools</a> <span>Market depth</span></nav>
+<nav class="crumbs"><a href="${ctx}/touchportal/">&larr; Tools</a> <span>Market depth</span></nav>
 
 <section class="filters">
   <div class="filter-row">
     <span class="filter-label">System</span>
-    <a class="chip ${empty system ? 'on' : ''}" href="${ctx}/tp/depth">any</a>
+    <a class="chip ${empty system ? 'on' : ''}" href="${ctx}/touchportal/market">any</a>
     <c:forEach var="s" items="${systems}">
       <a class="chip ${system eq s ? 'on' : ''}"
-         href="${ctx}/tp/depth?system=${s}"><c:out value="${s}" /></a>
+         href="${ctx}/touchportal/market?system=${s}"><c:out value="${s}" /></a>
     </c:forEach>
   </div>
 </section>

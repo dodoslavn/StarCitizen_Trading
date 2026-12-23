@@ -16,7 +16,7 @@ import java.io.IOException;
  * server sends one table, which is both less markup and one less thing to
  * keep in sync.
  */
-@WebServlet(name = "tp-depth", urlPatterns = "/tp/depth")
+@WebServlet(name = "tp-depth", urlPatterns = {"/touchportal/market", "/tp/depth"})
 public class DepthServlet extends TpBaseServlet {
 
     @Override

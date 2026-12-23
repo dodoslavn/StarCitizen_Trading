@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /** Landing page: large touch targets for each tool. */
-@WebServlet(name = "tp-hub", urlPatterns = {"/tp", "/tp/"})
+@WebServlet(name = "tp-hub", urlPatterns = {"/touchportal", "/touchportal/", "/tp", "/tp/"})
 public class HubServlet extends TpBaseServlet {
 
     @Override

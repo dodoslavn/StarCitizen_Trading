@@ -79,7 +79,7 @@ public record Filters(
                  .append(k).append('=')
                  .append(URLEncoder.encode(v, StandardCharsets.UTF_8));
         });
-        return "tp/routes" + query;
+        return "touchportal/smart" + query;
     }
 
     /** Flips a boolean filter. */

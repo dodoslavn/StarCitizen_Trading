@@ -20,7 +20,7 @@ import java.io.IOException;
  * picking a ship is just another filter, and leaving it unset gives the
  * unconstrained view the old first page offered.
  */
-@WebServlet(name = "tp-routes", urlPatterns = "/tp/routes")
+@WebServlet(name = "tp-routes", urlPatterns = {"/touchportal/smart", "/tp/routes"})
 public class RoutesServlet extends TpBaseServlet {
 
     private static final int MAX_RESULTS = 30;
