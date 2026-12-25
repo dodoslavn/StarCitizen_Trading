@@ -223,17 +223,18 @@ div.about-container p.footer-text
     gap: .35rem;
     margin: 0;
     padding: .45rem .8rem;
-    background: #121212;
+    background: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
     }
 
 .nav-tile
     {
     display: inline-block;
     padding: .35rem .7rem;
-    color: #ccc !important;
+    color: #999 !important;
     border-radius: 4px;
     text-decoration: none !important;
-    font-size: .95rem;
+    font-size: .82rem;
     transition: color .12s ease, background .12s ease;
     }
 

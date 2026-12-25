@@ -15,7 +15,7 @@ import java.io.IOException;
 @WebServlet(name = "desktop-routes", urlPatterns = "/routes")
 public class RoutesServlet extends BaseServlet {
 
-    private static final int MAX_RESULTS = 30;
+    private static final int MAX_RESULTS = 100;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
