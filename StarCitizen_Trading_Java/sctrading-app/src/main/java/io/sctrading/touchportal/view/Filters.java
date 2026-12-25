@@ -22,9 +22,14 @@ public record Filters(
         String sort,
         String system,
         boolean safeOnly,
-        boolean sameSystemOnly) {
+        boolean sameSystemOnly,
+        String basePath) {
 
     public static Filters from(HttpServletRequest request, MarketSnapshot market) {
+        return from(request, market, "touchportal/smart");
+    }
+
+    public static Filters from(HttpServletRequest request, MarketSnapshot market, String basePath) {
         String ship = request.getParameter("ship");
         String cleanShip = ship == null ? "" : ship.toLowerCase().replaceAll("[^a-z0-9\\-]", "");
         // An unknown slug falls back to no ship rather than silently picking
@@ -41,7 +46,8 @@ public record Filters(
                 sortKey(request.getParameter("sort")),
                 cleanSystem,
                 "1".equals(request.getParameter("safe")),
-                "1".equals(request.getParameter("same")));
+                "1".equals(request.getParameter("same")),
+                basePath);
     }
 
     private static long parseWallet(String raw) {
@@ -79,7 +85,7 @@ public record Filters(
                  .append(k).append('=')
                  .append(URLEncoder.encode(v, StandardCharsets.UTF_8));
         });
-        return "touchportal/smart" + query;
+        return basePath + query;
     }
 
     /** Flips a boolean filter. */

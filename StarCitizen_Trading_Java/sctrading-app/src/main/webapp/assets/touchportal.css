@@ -22,7 +22,7 @@ body {
     padding: .75rem;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.45 Arial, sans-serif;
+    font: 1rem/1.45 Arial, sans-serif;
 }
 
 a { color: var(--accent); text-decoration: none; }

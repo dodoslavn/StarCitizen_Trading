@@ -9,6 +9,6 @@
 <%-- Sized for a tablet or an embedded panel, not a desktop. --%>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><c:out value="${empty pageTitle ? 'SC Trading' : pageTitle}" /></title>
-<link rel="stylesheet" href="${ctx}/assets/touchportal.css">
+<link rel="stylesheet" href="${ctx}/assets/touchportal.css?v=${v}">
 <link rel="icon" href="${ctx}/assets/favicon.ico">
 </head>

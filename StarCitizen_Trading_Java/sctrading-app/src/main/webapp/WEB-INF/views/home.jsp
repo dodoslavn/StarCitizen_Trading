@@ -1,5 +1,15 @@
 <%@ include file="layout-head.jspf" %>
     <body>
+    <nav class="main-nav">
+      <a class="nav-tile active" href="${ctx}/">Home</a>
+      <a class="nav-tile" href="${ctx}/routes">Routes</a>
+      <a class="nav-tile" href="${ctx}/touchportal/market">Market depth</a>
+      <a class="nav-tile" href="${ctx}/touchportal/best-from">Best from here</a>
+      <a class="nav-tile" href="${ctx}/touchportal/chain">Chain planner</a>
+      <a class="nav-tile" href="${ctx}/touchportal/stale">Reporting</a>
+      <span class="nav-sep"></span>
+      <a class="nav-tile" href="${ctx}/about">About</a>
+    </nav>
     <div id="content"> <div id="panel_l"><table class="best"><tr><th>Commodity</th><th>Profit aUEC/SCU</th></tr>
 <c:forEach var="t" items="${byValue}">
         <tr>
@@ -7,10 +17,7 @@
             <td><c:out value="${t.spread.perScuReal}" /> (up to <c:out value="${t.spread.perScu}" />)</td>
         </tr>
 </c:forEach>
-    </table><nav class="main-nav">
-<a class="nav-tile" href="${ctx}/touchportal/">Touch Portal</a>
-<a class="nav-tile" href="${ctx}/about">About</a>
-</nav></div> <div id="panel_r"><table class="best"><tr><th>Commodity</th><th>Profit %</th></tr>
+    </table></div> <div id="panel_r"><table class="best"><tr><th>Commodity</th><th>Profit %</th></tr>
 <c:forEach var="t" items="${byMargin}">
         <tr>
             <td><a href="#${fn:escapeXml(t.anchor)}"><c:out value="${t.commodity}" /></a></td>

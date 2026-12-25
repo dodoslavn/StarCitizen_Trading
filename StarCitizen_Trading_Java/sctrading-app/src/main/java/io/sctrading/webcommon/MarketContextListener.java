@@ -30,6 +30,8 @@ public class MarketContextListener implements ServletContextListener {
         String appName = event.getServletContext().getContextPath().replaceFirst("^/", "");
         event.getServletContext().setAttribute("appName", appName.isEmpty() ? "ROOT" : appName);
 
+        event.getServletContext().setAttribute("v", System.currentTimeMillis() / 1000);
+
         context = new MarketContext();
         sentry = SentryReporter.from(context.settings());
         event.getServletContext().setAttribute(MARKET_ATTR, context);
