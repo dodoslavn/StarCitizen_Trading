@@ -16,7 +16,7 @@
 <nav class="main-nav">
   <a class="nav-tile" href="${ctx}/">Home</a>
   <a class="nav-tile active" href="${ctx}/routes">Routes</a>
-  <a class="nav-tile" href="${ctx}/touchportal/market">Market depth</a>
+  <a class="nav-tile" href="${ctx}/market">Market depth</a>
   <a class="nav-tile" href="${ctx}/touchportal/best-from">Best from here</a>
   <a class="nav-tile" href="${ctx}/touchportal/chain">Chain planner</a>
   <a class="nav-tile" href="${ctx}/touchportal/stale">Reporting</a>
