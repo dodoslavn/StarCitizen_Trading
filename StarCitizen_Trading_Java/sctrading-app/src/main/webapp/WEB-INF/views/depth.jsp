@@ -26,6 +26,7 @@ body.expanded .sup-combined, body.expanded .dem-combined { display: none; }
   <a class="nav-tile" href="${ctx}/trades">Best trades</a>
   <a class="nav-tile" href="${ctx}/routes">Routes</a>
   <a class="nav-tile active" href="${ctx}/market">Market depth</a>
+  <a class="nav-tile" href="${ctx}/commodity">Commodity</a>
   <a class="nav-tile" href="${ctx}/best-from">Best from here</a>
   <a class="nav-tile" href="${ctx}/chain">Chain planner</a>
   <a class="nav-tile" href="${ctx}/reporting">Reporting</a>
@@ -78,7 +79,7 @@ body.expanded .sup-combined, body.expanded .dem-combined { display: none; }
       <tbody id="mkt-body">
         <c:forEach var="d" items="${rows}">
           <tr>
-            <td data-val="${fn:escapeXml(d.commodity())}"><a href="${ctx}/#comm-${fn:escapeXml(d.commodity())}" class="rt-commodity"><c:out value="${d.commodity}" /></a></td>
+            <td data-val="${fn:escapeXml(d.commodity())}"><a href="${ctx}/commodity?commodity=${fn:escapeXml(d.commodity())}${not empty system ? '&system='.concat(system) : ''}" class="rt-commodity"><c:out value="${d.commodity}" /></a></td>
             <td class="num" data-val="${d.margin()}">${sc:round(d.margin())}</td>
             <td class="num" data-val="${d.marginPercent()}">${sc:decimals(d.marginPercent(), 1)}%</td>
             <td class="num sup-col" data-val="${d.supplyNow()}">${sc:round(d.supplyNow())}</td>

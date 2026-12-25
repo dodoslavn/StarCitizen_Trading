@@ -5,6 +5,7 @@
       <a class="nav-tile" href="${ctx}/trades">Best trades</a>
       <a class="nav-tile" href="${ctx}/routes">Routes</a>
       <a class="nav-tile" href="${ctx}/market">Market depth</a>
+      <a class="nav-tile" href="${ctx}/commodity">Commodity</a>
       <a class="nav-tile" href="${ctx}/best-from">Best from here</a>
       <a class="nav-tile" href="${ctx}/chain">Chain planner</a>
       <a class="nav-tile" href="${ctx}/reporting">Reporting</a>
