@@ -126,11 +126,7 @@
 <c:choose>
   <c:when test="${empty commodity}">
 
-<p style="text-align:center; color:#666; margin: .25rem 0 .5rem; font-size:.8rem;">
-  Commodities ranked by sweep profit &mdash; buy at the cheapest terminals, sell at the most expensive.
-  Click a row to see every terminal.
-</p>
-<p style="text-align:center; color:#666; margin: -.25rem 0 .5rem; font-size:.8rem;">Click column to sort &middot; Shift+click to add secondary sort</p>
+<p style="text-align:center; color:#666; margin: .25rem 0 .5rem; font-size:.8rem;">Click column to sort &middot; Shift+click to add secondary sort</p>
 
 <c:choose>
   <c:when test="${empty overview}">
@@ -143,16 +139,16 @@
       <thead>
         <tr>
           <th onclick="handleSort(0,event)">Commodity <span class="si"></span></th>
-          <th class="num" onclick="handleSort(1,event)" title="Best sell minus best buy">Margin <span class="si"></span></th>
+          <th class="num" onclick="handleSort(1,event)" title="Best sell minus best buy">Margin aUEC <span class="si"></span></th>
           <th class="num" onclick="handleSort(2,event)" title="Average profit per SCU across the sweep">aUEC/SCU <span class="si"></span></th>
-          <th class="num" onclick="handleSort(3,event)" title="Total SCU available to buy">Supply <span class="si"></span></th>
-          <th class="num" onclick="handleSort(4,event)" title="Total SCU terminals will accept">Demand <span class="si"></span></th>
-          <th class="num" onclick="handleSort(5,event)" title="How many SCU you can profitably move">Volume <span class="si"></span></th>
-          <th class="num" onclick="handleSort(6,event)" title="Total cost to buy sweep volume">Investment <span class="si"></span></th>
-          <th class="num" onclick="handleSort(7,event)" title="Total profit from buying cheapest, selling highest">Sweep profit <span class="si">${not hasShip ? '&#x2193;' : ''}</span></th>
+          <th class="num" onclick="handleSort(3,event)" title="Total SCU available to buy">Supply SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(4,event)" title="Total SCU terminals will accept">Demand SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(5,event)" title="How many SCU you can profitably move">Volume SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(6,event)" title="Total cost to buy sweep volume">Investment aUEC <span class="si"></span></th>
+          <th class="num" onclick="handleSort(7,event)" title="Total profit from buying cheapest, selling highest">Sweep aUEC <span class="si">${not hasShip ? '&#x2193;' : ''}</span></th>
           <c:if test="${hasShip}">
           <th class="num" onclick="handleSort(8,event)" title="Number of trips with ${ship.name()}">Trips <span class="si"></span></th>
-          <th class="num" onclick="handleSort(9,event)" title="Average profit per trip">Profit/trip <span class="si">&#x2193;</span></th>
+          <th class="num" onclick="handleSort(9,event)" title="Average profit per trip">aUEC/trip <span class="si">&#x2193;</span></th>
           </c:if>
           <th class="num" onclick="handleSort(${hasShip ? 10 : 8},event)" title="Terminals you buy from">Buy <span class="si"></span></th>
           <th class="num" onclick="handleSort(${hasShip ? 11 : 9},event)" title="Terminals you sell to">Sell <span class="si"></span></th>
