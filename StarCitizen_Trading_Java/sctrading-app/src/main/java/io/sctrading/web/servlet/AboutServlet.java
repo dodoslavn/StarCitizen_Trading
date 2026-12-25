@@ -1,5 +1,6 @@
 package io.sctrading.web.servlet;
 
+import io.sctrading.core.market.MarketSnapshot;
 import io.sctrading.webcommon.BaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,12 +17,16 @@ public class AboutServlet extends BaseServlet {
             throws ServletException, IOException {
 
         response.setHeader("Cache-Control", "public, max-age=60");
+        MarketSnapshot market = snapshot();
         request.setAttribute("version", settings().version());
-        request.setAttribute("gameVersion", snapshot().gameVersion());
-        request.setAttribute("coverage", snapshot().capacityCoveragePercent());
+        request.setAttribute("gameVersion", market.gameVersion());
+        request.setAttribute("coverage", market.capacityCoveragePercent());
         request.setAttribute("terminalCount",
-                snapshot().quotes().stream().map(q -> q.terminal().id()).distinct().count());
-        request.setAttribute("commodityCount", snapshot().commodities().size());
+                market.quotes().stream().map(q -> q.terminal().id()).distinct().count());
+        request.setAttribute("commodityCount", market.commodities().size());
+        request.setAttribute("shipCount", market.ships().size());
+        request.setAttribute("quoteCount", market.quotes().size());
+        request.setAttribute("systemCount", market.systems().size());
         render(request, response, "about");
     }
 }
