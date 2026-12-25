@@ -2,12 +2,14 @@
     <body>
     <nav class="main-nav">
       <a class="nav-tile active" href="${ctx}/">Home</a>
+      <a class="nav-tile" href="${ctx}/trades">Best trades</a>
       <a class="nav-tile" href="${ctx}/routes">Routes</a>
       <a class="nav-tile" href="${ctx}/market">Market depth</a>
-      <a class="nav-tile" href="${ctx}/touchportal/best-from">Best from here</a>
-      <a class="nav-tile" href="${ctx}/touchportal/chain">Chain planner</a>
-      <a class="nav-tile" href="${ctx}/touchportal/stale">Reporting</a>
+      <a class="nav-tile" href="${ctx}/best-from">Best from here</a>
+      <a class="nav-tile" href="${ctx}/chain">Chain planner</a>
+      <a class="nav-tile" href="${ctx}/reporting">Reporting</a>
       <span class="nav-sep"></span>
+      <a class="nav-tile" href="${ctx}/touchportal/">Touch Portal</a>
       <a class="nav-tile" href="${ctx}/about">About</a>
     </nav>
     <div id="content"> <div id="panel_l"><table class="best"><tr><th>Commodity</th><th>Profit aUEC/SCU</th></tr>

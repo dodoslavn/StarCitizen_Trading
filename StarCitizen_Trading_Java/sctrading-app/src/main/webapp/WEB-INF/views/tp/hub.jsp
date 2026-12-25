@@ -7,9 +7,13 @@
 </c:if>
 
 <nav class="tiles">
+  <a class="tile" href="${ctx}/trades">
+    <span class="tile-name">Best Trading Routes</span>
+    <span class="tile-hint">Sorted by profit, pick your SCU capacity and system</span>
+  </a>
   <a class="tile" href="${ctx}/touchportal/smart">
-    <span class="tile-name">Routes</span>
-    <span class="tile-hint">Best runs for your ship and wallet, ranked by aUEC per hour</span>
+    <span class="tile-name">Trade Routes by AI</span>
+    <span class="tile-hint">Route ranking that accounts for data freshness, ship, wallet, and travel time</span>
   </a>
   <a class="tile" href="${ctx}/touchportal/market">
     <span class="tile-name">Market depth</span>

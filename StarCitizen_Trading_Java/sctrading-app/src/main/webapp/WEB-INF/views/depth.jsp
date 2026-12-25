@@ -23,12 +23,14 @@ body.expanded .sup-combined, body.expanded .dem-combined { display: none; }
 
 <nav class="main-nav">
   <a class="nav-tile" href="${ctx}/">Home</a>
+  <a class="nav-tile" href="${ctx}/trades">Best trades</a>
   <a class="nav-tile" href="${ctx}/routes">Routes</a>
   <a class="nav-tile active" href="${ctx}/market">Market depth</a>
-  <a class="nav-tile" href="${ctx}/touchportal/best-from">Best from here</a>
-  <a class="nav-tile" href="${ctx}/touchportal/chain">Chain planner</a>
-  <a class="nav-tile" href="${ctx}/touchportal/stale">Reporting</a>
+  <a class="nav-tile" href="${ctx}/best-from">Best from here</a>
+  <a class="nav-tile" href="${ctx}/chain">Chain planner</a>
+  <a class="nav-tile" href="${ctx}/reporting">Reporting</a>
   <span class="nav-sep"></span>
+  <a class="nav-tile" href="${ctx}/touchportal/">Touch Portal</a>
   <a class="nav-tile" href="${ctx}/about">About</a>
 </nav>
 

@@ -1,5 +1,17 @@
 <%@ include file="layout-head.jspf" %>
     <body>
+    <nav class="main-nav">
+      <a class="nav-tile" href="${ctx}/">Home</a>
+      <a class="nav-tile" href="${ctx}/trades">Best trades</a>
+      <a class="nav-tile" href="${ctx}/routes">Routes</a>
+      <a class="nav-tile" href="${ctx}/market">Market depth</a>
+      <a class="nav-tile" href="${ctx}/best-from">Best from here</a>
+      <a class="nav-tile" href="${ctx}/chain">Chain planner</a>
+      <a class="nav-tile" href="${ctx}/reporting">Reporting</a>
+      <span class="nav-sep"></span>
+      <a class="nav-tile" href="${ctx}/touchportal/">Touch Portal</a>
+      <a class="nav-tile active" href="${ctx}/about">About</a>
+    </nav>
 
     <div class="about-page about-container">
         <h1>About SCTrading</h1>
