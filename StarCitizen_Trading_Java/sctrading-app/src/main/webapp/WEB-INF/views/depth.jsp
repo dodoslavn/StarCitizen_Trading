@@ -62,18 +62,18 @@ body.expanded .sup-combined, body.expanded .dem-combined { display: none; }
       <thead>
         <tr>
           <th onclick="handleSort(0,event)">Commodity <span class="si"></span></th>
-          <th class="num" onclick="handleSort(1,event)" title="Best sell price minus best buy price">Margin <span class="si"></span></th>
+          <th class="num" onclick="handleSort(1,event)" title="Best sell price minus best buy price">Margin aUEC <span class="si"></span></th>
           <th class="num" onclick="handleSort(2,event)" title="Margin as percentage of buy price">Profit % <span class="si"></span></th>
-          <th class="num sup-col" onclick="handleSort(3,event)" title="Current buy stock SCU">Supply <span class="si"></span></th>
-          <th class="num sup-col" onclick="handleSort(4,event)" title="Maximum buy stock SCU">Supply Max <span class="si"></span></th>
+          <th class="num sup-col" onclick="handleSort(3,event)" title="Current buy stock SCU">Supply SCU <span class="si"></span></th>
+          <th class="num sup-col" onclick="handleSort(4,event)" title="Maximum buy stock SCU">Supply Max SCU <span class="si"></span></th>
           <th class="num sup-col" onclick="handleSort(5,event)" title="Buy stock fill percentage">Supply % <span class="si"></span></th>
           <th class="num sup-combined" onclick="handleSort(6,event)" title="Current / max / fill %">Supply <span class="si"></span></th>
-          <th class="num dem-col" onclick="handleSort(7,event)" title="Current sell demand SCU">Demand <span class="si"></span></th>
-          <th class="num dem-col" onclick="handleSort(8,event)" title="Maximum sell demand SCU">Demand Max <span class="si"></span></th>
+          <th class="num dem-col" onclick="handleSort(7,event)" title="Current sell demand SCU">Demand SCU <span class="si"></span></th>
+          <th class="num dem-col" onclick="handleSort(8,event)" title="Maximum sell demand SCU">Demand Max SCU <span class="si"></span></th>
           <th class="num dem-col" onclick="handleSort(9,event)" title="Sell stock fill percentage">Demand % <span class="si"></span></th>
           <th class="num dem-combined" onclick="handleSort(10,event)" title="Current / max / fill %">Demand <span class="si"></span></th>
-          <th class="num" onclick="handleSort(11,event)" title="min(supply, demand)">Tradeable <span class="si"></span></th>
-          <th class="num" onclick="handleSort(12,event)" title="Tradeable x margin">Opportunity <span class="si">&#x2193;</span></th>
+          <th class="num" onclick="handleSort(11,event)" title="min(supply, demand)">Tradeable SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(12,event)" title="Tradeable x margin">Opportunity aUEC <span class="si">&#x2193;</span></th>
         </tr>
       </thead>
       <tbody id="mkt-body">

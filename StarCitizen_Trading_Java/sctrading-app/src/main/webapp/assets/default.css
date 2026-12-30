@@ -5,6 +5,7 @@ body
     background-color: #121212;
     font-family: Open Sans;
     font-size: 1rem;
+    margin: 0;
     }
 table
     {
@@ -347,7 +348,6 @@ div.about-container p.footer-text
     {
     color: #888;
     font-size: .8rem;
-    text-transform: uppercase;
     letter-spacing: .05em;
     margin-right: .15rem;
     }
@@ -422,11 +422,11 @@ div.about-container p.footer-text
 
 .rt-table
     {
-    width: 100%;
     border-collapse: separate;
     border-spacing: 2px 0;
     font-size: .95rem;
     background: #1e1e1e;
+    margin: 0 auto;
     }
 
 .rt-table thead { position: sticky; top: 0; z-index: 2; }
@@ -436,7 +436,6 @@ div.about-container p.footer-text
     background: #006fdd;
     color: #fff;
     font-size: .85rem;
-    text-transform: uppercase;
     letter-spacing: .04em;
     padding: 5px;
     text-align: center;
@@ -455,14 +454,16 @@ div.about-container p.footer-text
 .rt-table tbody tr { background: #1e1e1e; }
 .rt-table tbody tr:hover { background: #252525; }
 
-.rt-table .num
+.rt-table th.num { text-align: center; }
+
+.rt-table td.num
     {
     text-align: right;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     }
 
-.rt-commodity { font-weight: 600; color: #fff; }
+.rt-commodity { color: #fff; }
 
 .rt-loc
     {

@@ -97,12 +97,12 @@
           <th>Commodity</th>
           <th>Buy at</th>
           <th>Sell at</th>
-          <th class="num">Margin</th>
-          <th class="num">SCU</th>
-          <th class="num">Investment</th>
-          <th class="num">Profit</th>
-          <th class="num">ROI</th>
-          <th class="num">Trip</th>
+          <th class="num">Margin aUEC</th>
+          <th class="num">Volume SCU</th>
+          <th class="num">Investment aUEC</th>
+          <th class="num">Profit aUEC</th>
+          <th class="num">ROI %</th>
+          <th class="num">Trip min</th>
           <th class="num">aUEC/h</th>
           <th>Risk</th>
           <th>Data</th>

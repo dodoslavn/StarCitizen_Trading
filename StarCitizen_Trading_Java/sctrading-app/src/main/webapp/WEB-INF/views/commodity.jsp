@@ -25,6 +25,7 @@
 .cmd-table thead th {
     background: #006fdd; color: #fff; font-size: .82rem; border-radius: 5px;
     padding: 5px 6px; cursor: pointer; white-space: nowrap; user-select: none;
+    text-align: center;
 }
 .cmd-table thead th .si { font-size: .72rem; opacity: .8; }
 .cmd-table tbody td { padding: .35rem .5rem; font-size: .85rem; }
@@ -140,12 +141,12 @@
         <tr>
           <th onclick="handleSort(0,event)">Commodity <span class="si"></span></th>
           <th class="num" onclick="handleSort(1,event)" title="Best sell minus best buy">Margin aUEC <span class="si"></span></th>
-          <th class="num" onclick="handleSort(2,event)" title="Average profit per SCU across the sweep">aUEC/SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(2,event)" title="Average profit per SCU">aUEC/SCU <span class="si"></span></th>
           <th class="num" onclick="handleSort(3,event)" title="Total SCU available to buy">Supply SCU <span class="si"></span></th>
           <th class="num" onclick="handleSort(4,event)" title="Total SCU terminals will accept">Demand SCU <span class="si"></span></th>
           <th class="num" onclick="handleSort(5,event)" title="How many SCU you can profitably move">Volume SCU <span class="si"></span></th>
-          <th class="num" onclick="handleSort(6,event)" title="Total cost to buy sweep volume">Investment aUEC <span class="si"></span></th>
-          <th class="num" onclick="handleSort(7,event)" title="Total profit from buying cheapest, selling highest">Sweep aUEC <span class="si">${not hasShip ? '&#x2193;' : ''}</span></th>
+          <th class="num" onclick="handleSort(6,event)" title="Total cost to buy all profitable volume">Investment aUEC <span class="si"></span></th>
+          <th class="num" onclick="handleSort(7,event)" title="Total profit from buying cheapest, selling highest">Profit aUEC <span class="si">${not hasShip ? '&#x2193;' : ''}</span></th>
           <c:if test="${hasShip}">
           <th class="num" onclick="handleSort(8,event)" title="Number of trips with ${ship.name()}">Trips <span class="si"></span></th>
           <th class="num" onclick="handleSort(9,event)" title="Average profit per trip">aUEC/trip <span class="si">&#x2193;</span></th>
@@ -206,11 +207,11 @@
     <span class="value">${sc:round(summary.totalDemand())}</span>
   </div>
   <div class="cmd-stat">
-    <span class="label">Sweep volume</span>
+    <span class="label">Volume</span>
     <span class="value">${sc:round(summary.sweepVolume())} SCU</span>
   </div>
   <div class="cmd-stat">
-    <span class="label">Sweep profit</span>
+    <span class="label">Total profit</span>
     <span class="value good">${sc:round(summary.sweepProfit())} aUEC</span>
   </div>
 </div>
@@ -230,10 +231,10 @@
           <thead>
             <tr>
               <th onclick="tSort('buy',0,event)">Terminal <span class="si"></span></th>
-              <th class="num" onclick="tSort('buy',1,event)">Price <span class="si"></span></th>
-              <th class="num" onclick="tSort('buy',2,event)">Stock <span class="si"></span></th>
-              <th class="num" onclick="tSort('buy',3,event)">Max <span class="si"></span></th>
-              <th class="num" onclick="tSort('buy',4,event)">Fill <span class="si"></span></th>
+              <th class="num" onclick="tSort('buy',1,event)">Price aUEC <span class="si"></span></th>
+              <th class="num" onclick="tSort('buy',2,event)">Stock SCU <span class="si"></span></th>
+              <th class="num" onclick="tSort('buy',3,event)">Max SCU <span class="si"></span></th>
+              <th class="num" onclick="tSort('buy',4,event)">Fill % <span class="si"></span></th>
               <th onclick="tSort('buy',5,event)">Data <span class="si"></span></th>
             </tr>
           </thead>
@@ -265,10 +266,10 @@
           <thead>
             <tr>
               <th onclick="tSort('sell',0,event)">Terminal <span class="si"></span></th>
-              <th class="num" onclick="tSort('sell',1,event)">Price <span class="si"></span></th>
-              <th class="num" onclick="tSort('sell',2,event)">Demand <span class="si"></span></th>
-              <th class="num" onclick="tSort('sell',3,event)">Max <span class="si"></span></th>
-              <th class="num" onclick="tSort('sell',4,event)">Fill <span class="si"></span></th>
+              <th class="num" onclick="tSort('sell',1,event)">Price aUEC <span class="si"></span></th>
+              <th class="num" onclick="tSort('sell',2,event)">Demand SCU <span class="si"></span></th>
+              <th class="num" onclick="tSort('sell',3,event)">Max SCU <span class="si"></span></th>
+              <th class="num" onclick="tSort('sell',4,event)">Fill % <span class="si"></span></th>
               <th onclick="tSort('sell',5,event)">Data <span class="si"></span></th>
             </tr>
           </thead>

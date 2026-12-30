@@ -76,11 +76,11 @@
           <th onclick="handleSort(0,event)">Commodity <span class="si"></span></th>
           <th onclick="handleSort(1,event)">Buy at <span class="si"></span></th>
           <th onclick="handleSort(2,event)">Sell at <span class="si"></span></th>
-          <th class="num" onclick="handleSort(3,event)" title="Sell price minus buy price per SCU">Margin <span class="si"></span></th>
-          <th class="num" onclick="handleSort(4,event)">SCU <span class="si"></span></th>
-          <th class="num" onclick="handleSort(5,event)">Investment <span class="si"></span></th>
-          <th class="num" onclick="handleSort(6,event)">Profit <span class="si">&#x2193;</span></th>
-          <th class="num" onclick="handleSort(7,event)" title="Profit as percentage of investment">ROI <span class="si"></span></th>
+          <th class="num" onclick="handleSort(3,event)" title="Sell price minus buy price per SCU">Margin aUEC <span class="si"></span></th>
+          <th class="num" onclick="handleSort(4,event)">Volume SCU <span class="si"></span></th>
+          <th class="num" onclick="handleSort(5,event)">Investment aUEC <span class="si"></span></th>
+          <th class="num" onclick="handleSort(6,event)">Profit aUEC <span class="si">&#x2193;</span></th>
+          <th class="num" onclick="handleSort(7,event)" title="Profit as percentage of investment">ROI % <span class="si"></span></th>
           <th onclick="handleSort(8,event)">Risk <span class="si"></span></th>
           <th onclick="handleSort(9,event)">Data <span class="si"></span></th>
         </tr>
